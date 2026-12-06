@@ -38,7 +38,7 @@ export const projects: Project[] = [
         slug: "streetshow",
         name: "Street Show",
         image: streetshow,
-        live: "https://streetshow.tojest.dev/",
+        live: "https://www.streetshow.pl/",
         repo: "https://github.com/rymarczyk-tomasz/StreetMeetingProject",
         tags: ["React", "TypeScript", "Node.js", "Express", "SQLite", "Google Drive API"],
         featured: true,
@@ -82,6 +82,8 @@ export const projects: Project[] = [
             pl: "Sklep z Przelewy24, Paczkomatami i panelem dla właścicielki.",
             en: "Shop with Przelewy24, parcel lockers and an owner's admin panel.",
         },
+        linkLabel: "demo",
+        note: { pl: "Wersja demo", en: "Demo version" },
         client: {
             pl: "Pracownia ręcznie robionych misiów szydełkowych",
             en: "A studio making handmade crochet teddy bears",
