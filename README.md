@@ -15,6 +15,7 @@ npm run build     # gotowa strona w folderze dist/
 | `src/i18n.tsx` | wszystkie teksty PL i EN (usługi, kroki współpracy, FAQ, pola formularza) |
 | `src/data/projects.ts` | realizacje (dla kogo / zadanie / co zrobiłem, PL/EN, tagi, linki) i lista technologii |
 | `src/config.ts` | e-mail, telefon, miasto, GitHub, LinkedIn |
+| `src/pages.ts` | adresy podstron (`about/`, `contact/`, `privacy-policy.html` i ich wersje w `en/`); angielskie słowa w adresach są celowe, po nich agenty AI rozpoznają te strony |
 | `src/privacy.ts` | polityka prywatności PL/EN; po zmianie hostingu, formularza, poczty, czcionek albo dodaniu statystyk zaktualizuj treść i datę |
 | `public/.htaccess` | Hostinger: strona 404, HTTPS bez www, Markdown (`llms.txt`) dla agentów AI, cache plików z `assets/` |
 | `scripts/og-image.mjs` | grafika podglądu linku; po zmianie: `node scripts/og-image.mjs` |

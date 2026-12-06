@@ -1,10 +1,7 @@
-// Treść polityki prywatności (polityka-prywatnosci.html i en/privacy-policy.html, bez JavaScriptu).
+// Treść polityki prywatności (privacy-policy.html i en/privacy-policy.html, adresy w src/pages.ts).
 // Po zmianie sposobu przetwarzania danych (hosting, formularz, poczta, czcionki, statystyki) zaktualizuj treść i datę w `updated`.
 import { CITY, EMAIL, NAME, PHONE_DISPLAY } from "./config";
 import type { Lang } from "./i18n";
-
-/** Adres polityki względem katalogu głównego strony (HTML zapisuje scripts/prerender.mjs). */
-export const PRIVACY_PATH = { pl: "polityka-prywatnosci.html", en: "en/privacy-policy.html" } as const;
 
 /** akapit albo lista punktów */
 type Block = string | string[];

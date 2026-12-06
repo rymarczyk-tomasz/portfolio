@@ -1,6 +1,6 @@
 // Build z prerenderingiem: dist/index.html (PL) i dist/en/index.html (EN) zawierają gotowy HTML,
 // a React w przeglądarce tylko go ożywia (hydrateRoot w src/entry-client.tsx).
-// Polityka prywatności (polityka-prywatnosci.html, en/privacy-policy.html) to sam HTML, bez JavaScriptu.
+// Podstrony z src/pages.ts (about/, contact/, privacy-policy.html i ich wersje w en/) to sam HTML, bez JavaScriptu.
 // Uruchom: npm run build
 import { execSync } from "node:child_process";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -20,27 +20,36 @@ await build({ root });
 await build({ root, publicDir: false, logLevel: "warn", build: { ssr: "src/entry-server.tsx", outDir: distSsr } });
 
 // 3. HTML dla każdego języka (treść z render(), tagi w <head> z head(); oba w src/entry-server.tsx)
-const { render, renderPrivacy, head, robots, sitemap, llms, SITE_URL, PRIVACY_PATH } = await import(pathToFileURL(`${distSsr}/entry-server.js`).href);
+const { render, renderPage, head, robots, sitemap, llms, SITE_URL, PAGE_PATH, rootFor } = await import(pathToFileURL(`${distSsr}/entry-server.js`).href);
 let template = await readFile(`${dist}/index.html`, "utf-8");
 
 // CSS (ok. 14 kB) wklejony w <head> zamiast osobnego pliku: strona rysuje się bez czekania na drugie zapytanie.
 template = await replaceAsync(template, /<link rel="stylesheet" crossorigin href="\.\/(assets\/[^"]+\.css)">/, async (_, file) => `<style>${await readFile(`${dist}/${file}`, "utf-8")}</style>`);
 
-// Polityka prywatności bez skryptu aplikacji
+// Podstrony (o mnie, kontakt, polityka prywatności) bez skryptu aplikacji
 const staticTemplate = template.replace(/\n\s*<script type="module"[^>]*><\/script>/, "");
 
 const pages = [
     { lang: "pl", path: "index.html", html: () => render("pl"), head: () => head("pl"), template },
     { lang: "en", path: "en/index.html", html: () => render("en"), head: () => head("en"), template },
-    { lang: "pl", path: PRIVACY_PATH.pl, html: () => renderPrivacy("pl"), head: () => head("pl", { page: "privacy" }), template: staticTemplate },
-    { lang: "en", path: PRIVACY_PATH.en, html: () => renderPrivacy("en"), head: () => head("en", { page: "privacy" }), template: staticTemplate },
+    ...Object.entries(PAGE_PATH).flatMap(([page, paths]) =>
+        Object.entries(paths).map(([lang, path]) => ({
+            lang,
+            // katalog (about/) dostaje index.html, plik (privacy-policy.html) zostaje
+            path: path.endsWith("/") ? `${path}index.html` : path,
+            html: () => renderPage(lang, page),
+            head: () => head(lang, { page }),
+            template: staticTemplate,
+        })),
+    ),
 ];
 
 for (const page of pages) {
     const file = `${dist}/${page.path}`;
     let html = page.template.replace('<html lang="pl">', `<html lang="${page.lang}">`);
-    // base "./": strona w en/ jest katalog niżej, więc jej ścieżki do plików muszą wyjść o poziom wyżej.
-    if (page.path.startsWith("en/")) html = html.replaceAll('="./', '="../');
+    // base "./": strona w podkatalogu (en/, about/, en/about/) musi z każdą ścieżką do pliku wyjść odpowiednio wyżej.
+    const up = rootFor(page.path);
+    if (up !== "./") html = html.replaceAll('="./', `="${up}`);
     html = html.replace("<!--app-head-->", page.head).replace("<!--app-html-->", page.html);
     await mkdir(fileURLToPath(new URL(".", pathToFileURL(file))), { recursive: true });
     await writeFile(file, html);

@@ -1,32 +1,51 @@
 import { renderToString } from "react-dom/server";
-import App, { PrivacyPage } from "./App";
+import App, { StaticPage } from "./App";
 import { CITY, EMAIL, GITHUB, LINKEDIN, NAME, PHONE } from "./config";
 import { projects } from "./data/projects";
 import { dict, type Lang } from "./i18n";
-import { PRIVACY_PATH, privacy } from "./privacy";
+import { PAGE_PATH, rootFor, type SubPage } from "./pages";
+import { privacy } from "./privacy";
 import { SITE_URL } from "./site";
 
-export { SITE_URL, PRIVACY_PATH };
+export { SITE_URL, PAGE_PATH, rootFor };
 
-type Page = "home" | "privacy";
+type Page = "home" | SubPage;
+const pageList: Page[] = ["home", "about", "contact", "privacy"];
 
 // Wywoływane przez scripts/prerender.mjs dla każdej wersji językowej.
 export function render(lang: Lang) {
     return renderToString(<App lang={lang} />);
 }
 
-/** Polityka prywatności: sam HTML, bez JavaScriptu na stronie. */
-export function renderPrivacy(lang: Lang) {
-    return renderToString(<PrivacyPage lang={lang} />);
+/** Podstrona (o mnie, kontakt, polityka prywatności): sam HTML, bez JavaScriptu na stronie. */
+export function renderPage(lang: Lang, page: SubPage) {
+    return renderToString(<StaticPage lang={lang} page={page} />);
 }
 
 const langs: Lang[] = ["pl", "en"];
 const locales: Record<Lang, string> = { pl: "pl_PL", en: "en_GB" };
-const paths: Record<Page, Record<Lang, string>> = { home: { pl: "/", en: "/en/" }, privacy: { pl: `/${PRIVACY_PATH.pl}`, en: `/${PRIVACY_PATH.en}` } };
 const site = SITE_URL.replace(/\/+$/, "");
 
 /** Pełny adres podstrony w danym języku; pusty, dopóki nie ma SITE_URL. */
-export const pageUrl = (lang: Lang, page: Page = "home") => (site ? site + paths[page][lang] : "");
+export const pageUrl = (lang: Lang, page: Page = "home") => {
+    if (!site) return "";
+    return page === "home" ? `${site}/${lang === "en" ? "en/" : ""}` : `${site}/${PAGE_PATH[page][lang]}`;
+};
+
+/** Tytuł i opis podstrony do <head>. */
+function pageMeta(lang: Lang, page: Page) {
+    const t = dict[lang];
+    switch (page) {
+        case "about":
+            return { title: `${t.about.title} · ${NAME}`, description: t.about.p1 };
+        case "contact":
+            return { title: `${t.contact.title} · ${NAME}`, description: t.contact.lead };
+        case "privacy":
+            return { title: `${privacy[lang].title} · ${NAME}`, description: privacy[lang].description };
+        default:
+            return { title: t.meta.title, description: t.meta.description };
+    }
+}
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // JSON w <script>: bez „</script>” w treści
@@ -34,12 +53,11 @@ const ldJson = (data: object) => `<script type="application/ld+json">${JSON.stri
 
 // Tagi w <head> dla danego języka (scripts/prerender.mjs wstawia je w miejsce <!--app-head-->).
 // notFound: wersja do 404.html — noindex, bez canonical i hreflang.
-// page "privacy": polityka prywatności — własny tytuł i opis, bez danych strukturalnych.
+// page inny niż "home": podstrona — własny tytuł i opis, bez danych strukturalnych.
 export function head(lang: Lang, { notFound = false, page = "home" }: { notFound?: boolean; page?: Page } = {}) {
     const t = dict[lang];
     const url = pageUrl(lang, page);
-    const title = page === "privacy" ? `${privacy[lang].title} · ${NAME}` : t.meta.title;
-    const description = page === "privacy" ? privacy[lang].description : t.meta.description;
+    const { title, description } = pageMeta(lang, page);
     const meta = (attr: "name" | "property", key: string, content: string) => `<meta ${attr}="${key}" content="${esc(content)}" />`;
     const tags = [
         `<title>${esc(title)}</title>`,
@@ -72,7 +90,7 @@ export function head(lang: Lang, { notFound = false, page = "home" }: { notFound
         );
     }
 
-    if (page === "privacy") return tags.filter(Boolean).join("\n        ");
+    if (page !== "home") return tags.filter(Boolean).join("\n        ");
 
     // Firma, osoba i strona jako jeden graf: obiekty odwołują się do siebie przez @id (bez SITE_URL — sama firma).
     const id = (name: string) => (site ? { "@id": `${site}/#${name}` } : {});
@@ -122,13 +140,17 @@ export function head(lang: Lang, { notFound = false, page = "home" }: { notFound
     return tags.filter(Boolean).join("\n        ");
 }
 
-/** sitemap.xml z obiema wersjami językowymi; null bez SITE_URL. */
+/** sitemap.xml: strona główna i podstrony w obu wersjach językowych; null bez SITE_URL. */
 export function sitemap(lastmod: string) {
     if (!site) return null;
-    const alternates = [...langs.map((l) => [l, pageUrl(l)]), ["x-default", pageUrl("pl")]]
-        .map(([hreflang, href]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`)
+    const urls = pageList
+        .flatMap((page) => {
+            const alternates = [...langs.map((l) => [l, pageUrl(l, page)]), ["x-default", pageUrl("pl", page)]]
+                .map(([hreflang, href]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`)
+                .join("\n");
+            return langs.map((l) => `  <url>\n    <loc>${pageUrl(l, page)}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates}\n  </url>`);
+        })
         .join("\n");
-    const urls = langs.map((l) => `  <url>\n    <loc>${pageUrl(l)}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates}\n  </url>`).join("\n");
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}

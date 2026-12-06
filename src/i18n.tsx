@@ -138,6 +138,7 @@ export const dict = {
             subject: "Nowa wiadomość z portfolio",
             or: "albo znajdziesz mnie tutaj",
             privacyNote: "Dane z formularza wykorzystam tylko do odpowiedzi na Twoją wiadomość.",
+            formLink: "Napisz przez formularz",
         },
         mobileCta: { call: "Zadzwoń", write: "Napisz" },
         footer: "Zaprojektowane i zbudowane przez Tomasza Rymarczyka",
@@ -274,6 +275,7 @@ export const dict = {
             subject: "New message from portfolio",
             or: "or find me here",
             privacyNote: "I will use the form data only to reply to your message.",
+            formLink: "Use the contact form",
         },
         mobileCta: { call: "Call", write: "Write" },
         footer: "Designed and built by Tomasz Rymarczyk",
@@ -291,13 +293,14 @@ type Ctx = { lang: Lang; t: Dict; root: string };
 const I18nContext = createContext<Ctx | null>(null);
 
 // Język wynika z adresu (/ albo /en/) i jest przekazywany z zewnątrz, nie zapamiętujemy go w przeglądarce.
-export function I18nProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
+// root: dla podstron w podkatalogach (np. en/about/), domyślnie strona główna danego języka.
+export function I18nProvider({ lang, root = rootPath(lang), children }: { lang: Lang; root?: string; children: ReactNode }) {
     useEffect(() => {
         document.documentElement.lang = lang;
         document.title = dict[lang].meta.title;
     }, [lang]);
 
-    return <I18nContext.Provider value={{ lang, t: dict[lang], root: rootPath(lang) }}>{children}</I18nContext.Provider>;
+    return <I18nContext.Provider value={{ lang, t: dict[lang], root }}>{children}</I18nContext.Provider>;
 }
 
 export function useI18n() {

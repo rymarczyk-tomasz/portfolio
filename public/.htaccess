@@ -12,6 +12,8 @@ AddDefaultCharset UTF-8
     RewriteCond %{HTTPS} off
     RewriteCond %{HTTP:X-Forwarded-Proto} !https
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    # Dawny adres polityki prywatności (do grudnia 2026), teraz privacy-policy.html (src/pages.ts)
+    RewriteRule ^polityka-prywatnosci\.html$ /privacy-policy.html [L,R=301]
     # Agent AI prosi o Markdown (Accept: text/markdown): strona główna jako llms.txt
     RewriteCond %{HTTP:Accept} text/markdown [NC]
     RewriteRule ^(en/)?$ /llms.txt [L,T=text/markdown;charset=utf-8]

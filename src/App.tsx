@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { I18nProvider, useI18n, type Lang } from "./i18n";
 import { projects, stack, type Project } from "./data/projects";
 import { ContactForm } from "./components/ContactForm";
 import { GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon } from "./components/Icons";
 import { EMAIL, GITHUB, LINKEDIN, NAME, PHONE, PHONE_DISPLAY } from "./config";
-import { PRIVACY_PATH, privacy } from "./privacy";
+import { privacy } from "./privacy";
+import { PAGE_PATH, rootFor, type SubPage } from "./pages";
 import streetshowHero from "./assets/projects/streetshow-hero.webp";
 import { shotSrcSet } from "./shots";
 
@@ -300,24 +301,32 @@ function About() {
         <section id="about" className="section">
             <div className="container about">
                 <SectionTitle>{t.about.title}</SectionTitle>
-                <div className="about-grid">
-                    <div className="about-text">
-                        <p>{t.about.p1}</p>
-                        <p>{t.about.p2}</p>
-                        <p>{t.about.ai}</p>
-                        <p>{t.about.p3}</p>
-                    </div>
-                    <div className="card stack">
-                        <h3 className="mono small muted">{t.about.stack}</h3>
-                        <ul className="tags">
-                            {stack.map((s) => (
-                                <li key={s}>{s}</li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
+                <AboutBody />
             </div>
         </section>
+    );
+}
+
+// Treść „O mnie”: sekcja na stronie głównej i podstrona about/.
+function AboutBody() {
+    const { t } = useI18n();
+    return (
+        <div className="about-grid">
+            <div className="about-text">
+                <p>{t.about.p1}</p>
+                <p>{t.about.p2}</p>
+                <p>{t.about.ai}</p>
+                <p>{t.about.p3}</p>
+            </div>
+            <div className="card stack">
+                <h3 className="mono small muted">{t.about.stack}</h3>
+                <ul className="tags">
+                    {stack.map((s) => (
+                        <li key={s}>{s}</li>
+                    ))}
+                </ul>
+            </div>
+        </div>
     );
 }
 
@@ -348,37 +357,7 @@ function Contact() {
                 <SectionTitle>{t.contact.title}</SectionTitle>
                 <div className="contact-grid">
                     <div>
-                        <p className="lead">{t.contact.lead}</p>
-                        <a href={`tel:${PHONE}`} className="contact-phone">
-                            <PhoneIcon size={22} /> {PHONE_DISPLAY}
-                        </a>
-                        <p className="mono muted small">{t.contact.or}</p>
-                        <ul className="socials">
-                            <li>
-                                <a href={`mailto:${EMAIL}`}>
-                                    <MailIcon /> {EMAIL}
-                                </a>
-                            </li>
-                            <li>
-                                <a href={GITHUB} target="_blank" rel="noopener noreferrer">
-                                    <GitHubIcon /> github.com/rymarczyk-tomasz
-                                </a>
-                            </li>
-                            <li>
-                                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-                                    <LinkedInIcon /> LinkedIn
-                                </a>
-                            </li>
-                        </ul>
-                        <div className="contact-hints">
-                            <h3>{t.contact.hintsTitle}</h3>
-                            <ul>
-                                {t.contact.hints.map((hint) => (
-                                    <li key={hint}>{hint}</li>
-                                ))}
-                            </ul>
-                            <p className="muted">{t.contact.hintsNote}</p>
-                        </div>
+                        <ContactDetails />
                     </div>
                     <div className="card">
                         <ContactForm />
@@ -386,6 +365,46 @@ function Contact() {
                 </div>
             </div>
         </section>
+    );
+}
+
+// Telefon, e-mail, profile i podpowiedzi: sekcja kontaktu na stronie głównej i podstrona contact/.
+function ContactDetails() {
+    const { t } = useI18n();
+    return (
+        <>
+            <p className="lead">{t.contact.lead}</p>
+            <a href={`tel:${PHONE}`} className="contact-phone">
+                <PhoneIcon size={22} /> {PHONE_DISPLAY}
+            </a>
+            <p className="mono muted small">{t.contact.or}</p>
+            <ul className="socials">
+                <li>
+                    <a href={`mailto:${EMAIL}`}>
+                        <MailIcon /> {EMAIL}
+                    </a>
+                </li>
+                <li>
+                    <a href={GITHUB} target="_blank" rel="noopener noreferrer">
+                        <GitHubIcon /> github.com/rymarczyk-tomasz
+                    </a>
+                </li>
+                <li>
+                    <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+                        <LinkedInIcon /> LinkedIn
+                    </a>
+                </li>
+            </ul>
+            <div className="contact-hints">
+                <h3>{t.contact.hintsTitle}</h3>
+                <ul>
+                    {t.contact.hints.map((hint) => (
+                        <li key={hint}>{hint}</li>
+                    ))}
+                </ul>
+                <p className="muted">{t.contact.hintsNote}</p>
+            </div>
+        </>
     );
 }
 
@@ -456,9 +475,9 @@ function Page() {
     );
 }
 
-// Stopka z linkami „O mnie”, „Kontakt” i do polityki prywatności (agenty AI szukają ich, żeby ocenić, czy to prawdziwa firma).
-// home: adres strony głównej, gdy stopka jest na innej podstronie; na stronie głównej same kotwice.
-function Footer({ home = "" }: { home?: string }) {
+// Stopka z linkami do podstron „O mnie”, „Kontakt” i polityki prywatności: agenty AI szukają ich na stronie głównej,
+// żeby ocenić, czy za stroną stoi prawdziwa firma (rozpoznają je po adresach, kotwice #about i #contact nie wystarczą).
+function Footer() {
     const { t, lang, root } = useI18n();
     return (
         <footer className="footer band-dark">
@@ -467,9 +486,9 @@ function Footer({ home = "" }: { home?: string }) {
                     © {__BUILD_YEAR__} · {t.footer}
                 </span>
                 <nav className="footer-nav" aria-label={t.footerNav.label}>
-                    <a href={`${home}#about`}>{t.footerNav.about}</a>
-                    <a href={`${home}#contact`}>{t.footerNav.contact}</a>
-                    <a href={root + PRIVACY_PATH[lang]} rel="privacy-policy">
+                    <a href={root + PAGE_PATH.about[lang]}>{t.footerNav.about}</a>
+                    <a href={root + PAGE_PATH.contact[lang]}>{t.footerNav.contact}</a>
+                    <a href={root + PAGE_PATH.privacy[lang]} rel="privacy-policy">
                         {t.privacyLink}
                     </a>
                 </nav>
@@ -478,19 +497,27 @@ function Footer({ home = "" }: { home?: string }) {
     );
 }
 
-// Polityka prywatności: renderowana tylko przy buildzie (scripts/prerender.mjs), strona bez JavaScriptu.
-export function PrivacyPage({ lang }: { lang: Lang }) {
+// Podstrony (o mnie, kontakt, polityka prywatności): renderowane tylko przy buildzie (scripts/prerender.mjs), bez JavaScriptu.
+export function StaticPage({ lang, page }: { lang: Lang; page: SubPage }) {
     return (
-        <I18nProvider lang={lang}>
-            <PrivacyContent />
+        <I18nProvider lang={lang} root={rootFor(PAGE_PATH[page][lang])}>
+            <SubPageLayout page={page}>
+                {page === "about" && <AboutPage />}
+                {page === "contact" && <ContactPage />}
+                {page === "privacy" && <PrivacyContent />}
+            </SubPageLayout>
         </I18nProvider>
     );
 }
 
-function PrivacyContent() {
+/** Adres strony głównej w bieżącym języku. */
+function useHome() {
     const { lang, root } = useI18n();
-    const p = privacy[lang];
-    const home = root + (lang === "en" ? "en/" : "");
+    return root + (lang === "en" ? "en/" : "");
+}
+
+function SubPageLayout({ page, children }: { page: SubPage; children: ReactNode }) {
+    const home = useHome();
     return (
         <>
             <header className="header band-dark">
@@ -501,35 +528,69 @@ function PrivacyContent() {
                         </span>
                         <span className="logo-name">{NAME}</span>
                     </a>
-                    <LangSwitch paths={PRIVACY_PATH} />
+                    <LangSwitch paths={PAGE_PATH[page]} />
                 </div>
             </header>
-            <main className="section">
-                <article className="container privacy">
-                    <h1>{p.title}</h1>
-                    <p className="mono small muted">{p.updated}</p>
-                    {p.sections.map((s) => (
-                        <section key={s.title}>
-                            <h2>{s.title}</h2>
-                            {s.blocks.map((block, i) =>
-                                typeof block === "string" ? (
-                                    <p key={i}>{block}</p>
-                                ) : (
-                                    <ul key={i}>
-                                        {block.map((item) => (
-                                            <li key={item}>{item}</li>
-                                        ))}
-                                    </ul>
-                                ),
-                            )}
-                        </section>
-                    ))}
-                    <p>
-                        <a href={home}>{p.back}</a>
-                    </p>
-                </article>
-            </main>
-            <Footer home={home} />
+            <main className="section">{children}</main>
+            <Footer />
         </>
+    );
+}
+
+function AboutPage() {
+    const { t, lang, root } = useI18n();
+    return (
+        <div className="container about">
+            <h1 className="page-title">{t.about.title}</h1>
+            <AboutBody />
+            <a href={root + PAGE_PATH.contact[lang]} className="btn btn-primary subpage-cta">
+                {t.services.ctaButton}
+            </a>
+        </div>
+    );
+}
+
+function ContactPage() {
+    const { t } = useI18n();
+    const home = useHome();
+    return (
+        <div className="container contact subpage">
+            <h1 className="page-title">{t.contact.title}</h1>
+            <ContactDetails />
+            <a href={`${home}#contact`} className="btn btn-primary subpage-cta">
+                {t.contact.formLink}
+            </a>
+        </div>
+    );
+}
+
+function PrivacyContent() {
+    const { lang } = useI18n();
+    const p = privacy[lang];
+    const home = useHome();
+    return (
+        <article className="container privacy">
+            <h1>{p.title}</h1>
+            <p className="mono small muted">{p.updated}</p>
+            {p.sections.map((s) => (
+                <section key={s.title}>
+                    <h2>{s.title}</h2>
+                    {s.blocks.map((block, i) =>
+                        typeof block === "string" ? (
+                            <p key={i}>{block}</p>
+                        ) : (
+                            <ul key={i}>
+                                {block.map((item) => (
+                                    <li key={item}>{item}</li>
+                                ))}
+                            </ul>
+                        ),
+                    )}
+                </section>
+            ))}
+            <p>
+                <a href={home}>{p.back}</a>
+            </p>
+        </article>
     );
 }

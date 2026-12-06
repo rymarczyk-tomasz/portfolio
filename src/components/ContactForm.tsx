@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useI18n } from "../i18n";
 import { EMAIL } from "../config";
-import { PRIVACY_PATH } from "../privacy";
+import { PAGE_PATH } from "../pages";
 
 // Wiadomości wysyłane są przez Web3Forms (darmowe, działa na każdym hostingu statycznym).
 // Klucz ustaw w pliku .env jako VITE_WEB3FORMS_KEY — patrz README.
@@ -86,7 +86,7 @@ export function ContactForm() {
             </button>
 
             <p className="form-privacy">
-                {t.contact.privacyNote} <a href={root + PRIVACY_PATH[lang]}>{t.privacyLink}</a>
+                {t.contact.privacyNote} <a href={root + PAGE_PATH.privacy[lang]}>{t.privacyLink}</a>
             </p>
 
             <p className="form-status" role="status" aria-live="polite">
