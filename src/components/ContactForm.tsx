@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useI18n } from "../i18n";
 import { EMAIL } from "../config";
+import { PRIVACY_PATH } from "../privacy";
 
 // Wiadomości wysyłane są przez Web3Forms (darmowe, działa na każdym hostingu statycznym).
 // Klucz ustaw w pliku .env jako VITE_WEB3FORMS_KEY — patrz README.
@@ -9,7 +10,7 @@ const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
 type Status = "idle" | "sending" | "success" | "error";
 
 export function ContactForm() {
-    const { t } = useI18n();
+    const { t, lang, root } = useI18n();
     const [status, setStatus] = useState<Status>("idle");
 
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -72,7 +73,7 @@ export function ContactForm() {
             </div>
             <div className="field">
                 <label htmlFor="message">{t.contact.message}</label>
-                <textarea id="message" name="message" rows={6} required />
+                <textarea id="message" name="message" rows={6} placeholder={t.contact.messagePlaceholder} required />
             </div>
             {/* pułapka na boty — ukryte pole (etykieta tylko dla walidatorów, czytniki ekranu go pomijają) */}
             <label className="hp" aria-hidden="true">
@@ -83,6 +84,10 @@ export function ContactForm() {
             <button className="btn btn-primary" type="submit" disabled={status === "sending"}>
                 {status === "sending" ? t.contact.sending : t.contact.send}
             </button>
+
+            <p className="form-privacy">
+                {t.contact.privacyNote} <a href={root + PRIVACY_PATH[lang]}>{t.privacyLink}</a>
+            </p>
 
             <p className="form-status" role="status" aria-live="polite">
                 {status === "success" && <span className="ok">{t.contact.success}</span>}

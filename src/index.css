@@ -723,6 +723,29 @@ h2.section-title {
 .socials svg {
     flex-shrink: 0;
 }
+.contact-hints {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+.contact-hints h3 {
+    font: 600 1.05rem var(--display);
+    margin: 0 0 10px;
+}
+.contact-hints ul {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 12px;
+    padding-left: 1.2em;
+    color: var(--text-2);
+}
+.contact-hints li::marker {
+    color: var(--accent);
+}
+.contact-hints p {
+    margin: 0;
+    font-size: 0.95rem;
+}
 .contact-form {
     padding: 28px;
     display: grid;
@@ -781,6 +804,51 @@ h2.section-title {
 .footer {
     padding: 28px 0;
 }
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+}
+.footer a {
+    color: inherit;
+}
+.footer a:hover {
+    color: var(--accent);
+}
+
+/* ---------- polityka prywatności ---------- */
+.privacy {
+    max-width: 760px;
+}
+.privacy h1 {
+    font: 700 clamp(1.9rem, 4vw, 2.5rem) / 1.1 var(--display);
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+}
+.privacy h2 {
+    font: 600 1.25rem / 1.3 var(--display);
+    margin: 40px 0 12px;
+}
+.privacy p,
+.privacy ul {
+    color: var(--text-2);
+    margin: 0 0 14px;
+}
+.privacy li + li {
+    margin-top: 6px;
+}
+.privacy a {
+    color: var(--accent);
+}
+.form-privacy {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+.form-privacy a {
+    color: inherit;
+}
 
 /* ---------- mobile CTA ---------- */
 .mobile-cta {
@@ -812,7 +880,7 @@ h2.section-title {
     .project-card:last-child:nth-child(odd) {
         grid-column: 1 / -1;
         grid-template-columns: 1fr 1fr;
-        grid-template-rows: 1fr auto auto auto 1fr;
+        grid-template-rows: 1fr auto auto auto auto 1fr;
         column-gap: 28px;
     }
     .project-card:last-child:nth-child(odd) .project-shot {
@@ -830,6 +898,9 @@ h2.section-title {
     }
     .project-card:last-child:nth-child(odd) .project-summary {
         grid-row: 4;
+    }
+    .project-card:last-child:nth-child(odd) .project-note {
+        grid-row: 5;
     }
 }
 @media (max-width: 860px) {

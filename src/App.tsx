@@ -4,6 +4,7 @@ import { projects, stack, type Project } from "./data/projects";
 import { ContactForm } from "./components/ContactForm";
 import { GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon } from "./components/Icons";
 import { EMAIL, GITHUB, LINKEDIN, NAME, PHONE, PHONE_DISPLAY } from "./config";
+import { PRIVACY_PATH, privacy } from "./privacy";
 import streetshowHero from "./assets/projects/streetshow-hero.webp";
 import { shotSrcSet } from "./shots";
 
@@ -16,10 +17,10 @@ function useAsset() {
     return (src: string) => (/^(\/|[a-z]+:)/.test(src) ? src : root + src);
 }
 
-// Dwie wersje językowe pod osobnymi adresami: / (PL) i /en/ (EN).
-function LangSwitch() {
+// Dwie wersje językowe pod osobnymi adresami: / (PL) i /en/ (EN); na polityce prywatności jej dwie wersje.
+function LangSwitch({ paths = { pl: "", en: "en/" } }: { paths?: Record<Lang, string> }) {
     const { lang, root } = useI18n();
-    const href: Record<Lang, string> = { pl: root, en: `${root}en/` };
+    const href: Record<Lang, string> = { pl: root + paths.pl, en: root + paths.en };
     return (
         <nav className="lang-switch" aria-label="Language">
             {(["pl", "en"] as Lang[]).map((l) => (
@@ -211,6 +212,7 @@ function ProjectShot({ project, sizes, eager = false }: { project: Project; size
                 sizes={sizes}
                 alt={shotAlt(project)}
                 loading={eager ? "eager" : "lazy"}
+                fetchPriority={eager ? "high" : undefined}
                 width={960}
                 height={600}
             />
@@ -263,6 +265,7 @@ function Projects() {
                                 </a>
                             </h3>
                             <p className="project-summary">{p.summary[lang]}</p>
+                            {p.note && <p className="project-note">{p.note[lang]}</p>}
                         </article>
                     ))}
                 </div>
@@ -367,6 +370,15 @@ function Contact() {
                                 </a>
                             </li>
                         </ul>
+                        <div className="contact-hints">
+                            <h3>{t.contact.hintsTitle}</h3>
+                            <ul>
+                                {t.contact.hints.map((hint) => (
+                                    <li key={hint}>{hint}</li>
+                                ))}
+                            </ul>
+                            <p className="muted">{t.contact.hintsNote}</p>
+                        </div>
                     </div>
                     <div className="card">
                         <ContactForm />
@@ -426,7 +438,6 @@ export default function App({ lang }: { lang: Lang }) {
 }
 
 function Page() {
-    const { t } = useI18n();
     return (
         <>
             <Header />
@@ -439,12 +450,78 @@ function Page() {
                 <Faq />
                 <Contact />
             </main>
-            <footer className="footer band-dark">
-                <div className="container mono small muted">
-                    © {__BUILD_YEAR__} · {t.footer}
-                </div>
-            </footer>
+            <Footer />
             <MobileCta />
+        </>
+    );
+}
+
+function Footer() {
+    const { t, lang, root } = useI18n();
+    return (
+        <footer className="footer band-dark">
+            <div className="container footer-inner mono small muted">
+                <span>
+                    © {__BUILD_YEAR__} · {t.footer}
+                </span>
+                <a href={root + PRIVACY_PATH[lang]}>{t.privacyLink}</a>
+            </div>
+        </footer>
+    );
+}
+
+// Polityka prywatności: renderowana tylko przy buildzie (scripts/prerender.mjs), strona bez JavaScriptu.
+export function PrivacyPage({ lang }: { lang: Lang }) {
+    return (
+        <I18nProvider lang={lang}>
+            <PrivacyContent />
+        </I18nProvider>
+    );
+}
+
+function PrivacyContent() {
+    const { lang, root } = useI18n();
+    const p = privacy[lang];
+    const home = root + (lang === "en" ? "en/" : "");
+    return (
+        <>
+            <header className="header band-dark">
+                <div className="container header-inner">
+                    <a href={home} className="logo">
+                        <span className="logo-mark" aria-hidden="true">
+                            TR
+                        </span>
+                        <span className="logo-name">{NAME}</span>
+                    </a>
+                    <LangSwitch paths={PRIVACY_PATH} />
+                </div>
+            </header>
+            <main className="section">
+                <article className="container privacy">
+                    <h1>{p.title}</h1>
+                    <p className="mono small muted">{p.updated}</p>
+                    {p.sections.map((s) => (
+                        <section key={s.title}>
+                            <h2>{s.title}</h2>
+                            {s.blocks.map((block, i) =>
+                                typeof block === "string" ? (
+                                    <p key={i}>{block}</p>
+                                ) : (
+                                    <ul key={i}>
+                                        {block.map((item) => (
+                                            <li key={item}>{item}</li>
+                                        ))}
+                                    </ul>
+                                ),
+                            )}
+                        </section>
+                    ))}
+                    <p>
+                        <a href={home}>{p.back}</a>
+                    </p>
+                </article>
+            </main>
+            <Footer />
         </>
     );
 }
