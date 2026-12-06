@@ -15,6 +15,8 @@ npm run build     # gotowa strona w folderze dist/
 | `src/i18n.tsx` | wszystkie teksty PL i EN (usługi, kroki współpracy, FAQ, pola formularza) |
 | `src/data/projects.ts` | realizacje (dla kogo / zadanie / co zrobiłem, PL/EN, tagi, linki) i lista technologii |
 | `src/config.ts` | e-mail, telefon, miasto, GitHub, LinkedIn |
+| `src/privacy.ts` | polityka prywatności PL/EN; po zmianie hostingu, formularza, poczty, czcionek albo dodaniu statystyk zaktualizuj treść i datę |
+| `public/.htaccess` | Hostinger: strona 404, HTTPS bez www, Markdown (`llms.txt`) dla agentów AI, cache plików z `assets/` |
 | `scripts/og-image.mjs` | grafika podglądu linku; po zmianie: `node scripts/og-image.mjs` |
 | `src/assets/projects/` | zrzuty ekranu projektów (WebP, 960 px; w hero `streetshow-hero.webp`, 1120×980); po dodaniu lub podmianie zrzutu: `node scripts/shots.mjs` (mniejsze wersje do `srcset`) |
 | `src/index.css` | wygląd, kolory w `:root` |
@@ -33,8 +35,10 @@ Formularz ma ukryte pole-pułapkę na boty (`botcheck`).
 Meta tagi, Open Graph i dane strukturalne (schema.org `ProfessionalService` i `FAQPage`) powstają dla każdego
 języka w `head()` w `src/entry-server.tsx`, a `robots.txt` i `404.html` (z `noindex`) w `scripts/prerender.mjs`.
 
-Po zakupie domeny wpisz jej adres w `src/site.ts` (`SITE_URL = "https://twojadomena.pl"`) i zbuduj ponownie.
-Build doda wtedy `canonical`, `hreflang`, `og:url`, `og:image` (bez pełnego adresu Facebook i Messenger
+`llms.txt` (treść strony w Markdownie dla agentów AI) powstaje z tych samych danych w `llms()`, a `robots.txt`
+ma `Content-Signal`: wyszukiwarki i odpowiedzi AI tak, trenowanie modeli nie.
+
+Adres strony jest w `src/site.ts` (`SITE_URL = "https://tomaszrymarczyk.pl"`). Dzięki niemu build dodaje `canonical`, `hreflang`, `og:url`, `og:image` (bez pełnego adresu Facebook i Messenger
 nie pokażą obrazka), `url` w JSON-LD, `sitemap.xml`, linię `Sitemap:` w `robots.txt` i `<base href>` w `404.html`.
 Po wdrożeniu zgłoś sitemapę w Google Search Console.
 

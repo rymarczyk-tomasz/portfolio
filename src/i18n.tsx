@@ -141,6 +141,7 @@ export const dict = {
         },
         mobileCta: { call: "Zadzwoń", write: "Napisz" },
         footer: "Zaprojektowane i zbudowane przez Tomasza Rymarczyka",
+        footerNav: { label: "Informacje", about: "O mnie", contact: "Kontakt" },
         privacyLink: "Polityka prywatności",
     },
     en: {
@@ -276,6 +277,7 @@ export const dict = {
         },
         mobileCta: { call: "Call", write: "Write" },
         footer: "Designed and built by Tomasz Rymarczyk",
+        footerNav: { label: "Information", about: "About", contact: "Contact" },
         privacyLink: "Privacy policy",
     },
 };

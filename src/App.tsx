@@ -456,7 +456,9 @@ function Page() {
     );
 }
 
-function Footer() {
+// Stopka z linkami „O mnie”, „Kontakt” i do polityki prywatności (agenty AI szukają ich, żeby ocenić, czy to prawdziwa firma).
+// home: adres strony głównej, gdy stopka jest na innej podstronie; na stronie głównej same kotwice.
+function Footer({ home = "" }: { home?: string }) {
     const { t, lang, root } = useI18n();
     return (
         <footer className="footer band-dark">
@@ -464,7 +466,13 @@ function Footer() {
                 <span>
                     © {__BUILD_YEAR__} · {t.footer}
                 </span>
-                <a href={root + PRIVACY_PATH[lang]}>{t.privacyLink}</a>
+                <nav className="footer-nav" aria-label={t.footerNav.label}>
+                    <a href={`${home}#about`}>{t.footerNav.about}</a>
+                    <a href={`${home}#contact`}>{t.footerNav.contact}</a>
+                    <a href={root + PRIVACY_PATH[lang]} rel="privacy-policy">
+                        {t.privacyLink}
+                    </a>
+                </nav>
             </div>
         </footer>
     );
@@ -521,7 +529,7 @@ function PrivacyContent() {
                     </p>
                 </article>
             </main>
-            <Footer />
+            <Footer home={home} />
         </>
     );
 }

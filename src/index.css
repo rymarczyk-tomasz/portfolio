@@ -810,6 +810,11 @@ h2.section-title {
     justify-content: space-between;
     gap: 8px 24px;
 }
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+}
 .footer a {
     color: inherit;
 }
