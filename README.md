@@ -24,7 +24,7 @@ npm run build     # gotowa strona w folderze dist/
 
 ## Formularz kontaktowy (Web3Forms)
 
-1. Wejdź na https://web3forms.com, wpisz `trymarczyk91@gmail.com` i odbierz klucz z maila.
+1. Wejdź na https://web3forms.com, wpisz `kontakt@tomaszrymarczyk.pl` i odbierz klucz z maila.
 2. Skopiuj `.env.example` do `.env` i wklej klucz: `VITE_WEB3FORMS_KEY=...`
 3. Zbuduj ponownie (`npm run build`). Klucz jest publiczny z założenia, więc może trafić do kodu strony.
 

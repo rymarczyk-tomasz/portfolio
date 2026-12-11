@@ -137,7 +137,7 @@ export const projects: Project[] = [
             en: "Line and machine schedules on a timeline instead of a spreadsheet. A breakdown shifts the following orders automatically.",
         },
         linkLabel: "demo",
-        note: { pl: "Projekt demo", en: "Demo project" },
+        note: { pl: "Prototyp do wdrożenia w zakładzie", en: "Prototype ready to deploy in a factory" },
         client: {
             pl: "Zakład produkcyjny, w którym pracowałem: 8 linii i maszyny pojedyncze (projekt demo, niewdrożony)",
             en: "A factory I used to work at, with 8 production lines and standalone machines (demo, not deployed)",

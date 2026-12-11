@@ -70,7 +70,7 @@ export const dict = {
         },
         about: {
             title: "O mnie",
-            p1: "Na co dzień pracuję w firmie, która produkuje spawane konstrukcje stalowe. Po godzinach projektuję i koduję strony oraz aplikacje webowe, od prostych wizytówek po sklep z płatnościami online.",
+            p1: "Projektuję i koduję strony oraz aplikacje webowe, od prostych wizytówek po sklep z płatnościami online. Równolegle pracuję w firmie, która produkuje spawane konstrukcje stalowe, więc nad projektami pracuję popołudniami i wieczorami. Na wiadomości odpowiadam w ciągu 24 godzin.",
             p2: "Z produkcji wyniosłem nawyk dokładnego mierzenia i sprawdzania, czy wszystko trzyma tolerancję. Przy kodzie robię tak samo: strona ma działać szybko, dobrze wyglądać na telefonie i być łatwa w utrzymaniu.",
             ai: "W pracy korzystam z narzędzi AI, które pomagają mi pisać kod szybciej. Każdy fragment przeglądam, testuję i biorę za niego odpowiedzialność, a to przekłada się na krótszy czas realizacji i niższy koszt dla Ciebie.",
             p3: "Pracujesz bezpośrednio ze mną. Nie ma pośredników ani przekazywania projektu dalej, więc wiesz, kto odpowiada za Twoją stronę.",
@@ -81,7 +81,7 @@ export const dict = {
             items: [
                 {
                     q: "Ile kosztuje strona?",
-                    a: "Każdą wycenę przygotowuję indywidualnie, bo zależy od zakresu: liczby podstron, funkcji i integracji. Po krótkiej rozmowie dostajesz konkretną kwotę, zanim zaczniemy pracę.",
+                    a: "Każdą wycenę przygotowuję indywidualnie, bo zależy od zakresu: liczby podstron, funkcji i integracji. Po krótkiej rozmowie dostajesz konkretną kwotę, zanim zaczniemy pracę. Wycena jest bezpłatna i do niczego nie zobowiązuje.",
                 },
                 {
                     q: "Ile trwa wykonanie?",
@@ -115,7 +115,7 @@ export const dict = {
         },
         contact: {
             title: "Kontakt",
-            lead: "Masz pomysł na stronę albo aplikację? Zadzwoń lub opisz krótko, czego potrzebujesz. Odpowiem najszybciej, jak to możliwe.",
+            lead: "Masz pomysł na stronę albo aplikację? Zadzwoń lub opisz krótko, czego potrzebujesz. Odpowiem w ciągu 24 godzin, a wycena jest bezpłatna.",
             name: "Imię",
             email: "E-mail",
             phone: "Telefon (opcjonalnie)",
@@ -207,7 +207,7 @@ export const dict = {
         },
         about: {
             title: "About me",
-            p1: "By day I work at a company that manufactures welded steel structures. After hours I design and code websites and web apps, from simple business pages to an online shop with payments.",
+            p1: "I design and code websites and web apps, from simple business pages to an online shop with payments. I also work at a company that manufactures welded steel structures, so I work on projects in the afternoons and evenings. I reply to messages within 24 hours.",
             p2: "Manufacturing taught me to measure carefully and check that everything stays within tolerance. I treat code the same way: a site should be fast, look good on a phone and be easy to maintain.",
             ai: "I use AI tools to write code faster. I review and test every part of it and take full responsibility for the result, which means shorter delivery times and lower costs for you.",
             p3: "You work directly with me. Nobody else gets handed your project, so you always know who is responsible for your site.",
@@ -218,7 +218,7 @@ export const dict = {
             items: [
                 {
                     q: "How much does a website cost?",
-                    a: "Every quote is individual, because it depends on scope: number of pages, features and integrations. After a short conversation you get a specific figure before any work starts.",
+                    a: "Every quote is individual, because it depends on scope: number of pages, features and integrations. After a short conversation you get a specific figure before any work starts. The quote is free and comes with no obligation.",
                 },
                 {
                     q: "How long does it take?",
@@ -252,7 +252,7 @@ export const dict = {
         },
         contact: {
             title: "Contact",
-            lead: "Have an idea for a website or app? Call or tell me briefly what you need and I'll get back to you as soon as I can.",
+            lead: "Have an idea for a website or app? Call or tell me briefly what you need. I'll reply within 24 hours, and the quote is free.",
             name: "Name",
             email: "Email",
             phone: "Phone (optional)",
