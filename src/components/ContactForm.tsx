@@ -81,8 +81,9 @@ export function ContactForm() {
                 <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" />
             </label>
 
+            {!ACCESS_KEY && <p>{lang === "pl" ? "Przycisk otworzy program pocztowy. Wyślij w nim przygotowaną wiadomość lub napisz na " : "Send the draft in your email app or write to "}<a className="more" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>}
             <button className="btn btn-primary" type="submit" disabled={status === "sending"}>
-                {status === "sending" ? t.contact.sending : t.contact.send}
+                {status === "sending" ? t.contact.sending : ACCESS_KEY ? t.contact.send : lang === "pl" ? "Otwórz pocztę" : "Open email app"}
             </button>
 
             <p className="form-privacy">

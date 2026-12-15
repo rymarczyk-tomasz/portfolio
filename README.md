@@ -1,6 +1,6 @@
 # Portfolio — Tomasz Rymarczyk
 
-React 19 + TypeScript + Vite. Strona jednostronicowa (Usługi, Realizacje, Współpraca, O mnie, FAQ, Kontakt) z przełącznikiem PL/EN.
+React 19 + TypeScript + Vite. Portfolio z podstronami usług, realizacji i poradnikiem z przełącznikiem PL/EN.
 
 ```bash
 npm install
@@ -53,3 +53,18 @@ Po `npm run build` cała strona to statyczne pliki w `dist/` (ścieżki względn
 - **Netlify:** podłącz repo z GitHuba, build command `npm run build`, publish directory `dist`,
   a w *Site settings → Environment variables* dodaj `VITE_WEB3FORMS_KEY`.
 - **Mikrus:** skopiuj `dist/` na serwer (`scp -r dist/* ...`) i serwuj przez nginx/Caddy jako pliki statyczne.
+
+## Poradnik klienta i oferta
+
+Po `npm run build` uruchom `npm run preview`. Nowe podstrony korzystają z prerenderingu, więc sprawdzaj je w preview, nie w serwerze deweloperskim.
+
+1. Otwórz `/poradnik/`, wybierz rodzaj projektu oraz zaznacz posiadane usługi.
+2. Dla sklepu lub aplikacji ustaw wariant z wyceny. Możesz zostawić „Do ustalenia”.
+3. Kliknij „Kopiuj link do wariantu”. Przykład dla sklepu z własną domeną to `/poradnik/?project=shop&plan=managed&domain=1`. Link nie przenosi zaznaczonych kroków ani danych klienta.
+4. Do wyceny dołącz konkretny plan, okres, koszty odnowień, parametry bazy i osobę odpowiedzialną za utrzymanie. Przed wysłaniem sprawdź ofertę dostawcy.
+
+Teksty i adresy dostawcy zmienisz w `src/Guide.tsx`. Linki są zwykłymi odnośnikami. Przy wprowadzaniu poleceń dodaj informację o prowizji przy linku i oznaczenie sponsored. Skrypt `public/guide.js` przechowuje postęp osobno dla typu projektu w tej samej przeglądarce po wybraniu zapisu. Wyłączenie zapisu usuwa wszystkie zapisane warianty.
+
+Opisy usług i metadane pochodzą z `src/Resource.tsx`. Przy zmianie kolejności usług zachowaj zgodność listy offers w `src/pages.ts`, kart usług i pierwszych czterech opcji formularza w `src/i18n.tsx`.
+
+Przed publikacją przetestuj odbiór wiadomości z formularza na docelowym hostingu. Jeśli brak klucza Web3Forms, formularz wyjaśnia, że wysłanie odbywa się w programie pocztowym.

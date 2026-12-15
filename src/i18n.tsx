@@ -5,15 +5,15 @@ export type Lang = "pl" | "en";
 export const dict = {
     pl: {
         meta: {
-            title: "Tomasz Rymarczyk: strony internetowe i sklepy dla małych firm · Elbląg",
+            title: "Strony internetowe i sklepy dla firm – Elbląg | Tomasz Rymarczyk",
             description: "Strony firmowe, landing page i sklepy internetowe dla małych firm. Szybkie, czytelne na telefonie, proste w obsłudze. Elbląg i zdalnie, tel. 731 050 097.",
         },
         nav: { services: "Usługi", projects: "Realizacje", about: "O mnie", faq: "FAQ", quote: "Wycena" },
         hero: {
             title: "Strony internetowe i\u00A0sklepy dla małych firm",
-            lead: "Szybkie, czytelne na telefonie i proste w obsłudze. Rozmawiasz bezpośrednio ze mną.",
+            lead: "Pomogę Twoim klientom znaleźć ofertę, umówić wizytę lub kupić produkt. Od pierwszej rozmowy po publikację pracujesz bezpośrednio ze mną.",
             available: "Przyjmuję zlecenia · Elbląg i zdalnie",
-            ctaContact: "Opisz swój projekt",
+            ctaContact: "Bezpłatna wycena",
             ctaCall: "Zadzwoń",
         },
         services: {
@@ -70,9 +70,8 @@ export const dict = {
         },
         about: {
             title: "O mnie",
-            p1: "Projektuję i koduję strony oraz aplikacje webowe, od prostych wizytówek po sklep z płatnościami online. Równolegle pracuję w firmie, która produkuje spawane konstrukcje stalowe, więc nad projektami pracuję popołudniami i wieczorami. Na wiadomości odpowiadam w ciągu 24 godzin.",
+            p1: "Cześć, jestem Tomasz. W Elblągu tworzę strony, sklepy i aplikacje dla firm z całej Polski. Na wiadomości odpowiadam w ciągu 24 godzin.",
             p2: "Z produkcji wyniosłem nawyk dokładnego mierzenia i sprawdzania, czy wszystko trzyma tolerancję. Przy kodzie robię tak samo: strona ma działać szybko, dobrze wyglądać na telefonie i być łatwa w utrzymaniu.",
-            ai: "W pracy korzystam z narzędzi AI, które pomagają mi pisać kod szybciej. Każdy fragment przeglądam, testuję i biorę za niego odpowiedzialność, a to przekłada się na krótszy czas realizacji i niższy koszt dla Ciebie.",
             p3: "Pracujesz bezpośrednio ze mną. Nie ma pośredników ani przekazywania projektu dalej, więc wiesz, kto odpowiada za Twoją stronę.",
             stack: "Z czym pracuję",
         },
@@ -114,7 +113,7 @@ export const dict = {
             ],
         },
         contact: {
-            title: "Kontakt",
+            title: "Porozmawiajmy o Twoim projekcie",
             lead: "Masz pomysł na stronę albo aplikację? Zadzwoń lub opisz krótko, czego potrzebujesz. Odpowiem w ciągu 24 godzin, a wycena jest bezpłatna.",
             name: "Imię",
             email: "E-mail",
@@ -130,8 +129,8 @@ export const dict = {
                 "czy masz już stronę, logo, zdjęcia albo teksty",
                 "na kiedy jej potrzebujesz",
             ],
-            hintsNote: "Nie musisz mieć wszystkiego przemyślanego. Resztę ustalimy w rozmowie.",
-            send: "Wyślij wiadomość",
+            hintsNote: "Wystarczą dwa lub trzy zdania. Resztę ustalimy w rozmowie.",
+            send: "Poproś o bezpłatną wycenę",
             sending: "Wysyłanie…",
             success: "Dzięki! Wiadomość dotarła, odezwę się wkrótce.",
             error: "Nie udało się wysłać wiadomości. Napisz bezpośrednio na",
@@ -153,9 +152,9 @@ export const dict = {
         nav: { services: "Services", projects: "Work", about: "About", faq: "FAQ", quote: "Get a quote" },
         hero: {
             title: "Websites and online shops for small businesses",
-            lead: "Fast, easy to read on a phone and simple to run. You talk directly to me.",
+            lead: "Help customers find your services, book a visit or buy a product. Work directly with me from our first call to launch.",
             available: "Open for work · Elbląg & remote",
-            ctaContact: "Tell me about your project",
+            ctaContact: "Get a free quote",
             ctaCall: "Call",
         },
         services: {
@@ -207,9 +206,8 @@ export const dict = {
         },
         about: {
             title: "About me",
-            p1: "I design and code websites and web apps, from simple business pages to an online shop with payments. I also work at a company that manufactures welded steel structures, so I work on projects in the afternoons and evenings. I reply to messages within 24 hours.",
+            p1: "I’m Tomasz, a developer based in Elbląg, Poland. I build websites, shops and business tools. I reply within 24 hours.",
             p2: "Manufacturing taught me to measure carefully and check that everything stays within tolerance. I treat code the same way: a site should be fast, look good on a phone and be easy to maintain.",
-            ai: "I use AI tools to write code faster. I review and test every part of it and take full responsibility for the result, which means shorter delivery times and lower costs for you.",
             p3: "You work directly with me. Nobody else gets handed your project, so you always know who is responsible for your site.",
             stack: "What I work with",
         },
@@ -268,7 +266,7 @@ export const dict = {
                 "when you need it",
             ],
             hintsNote: "You don't need to have it all figured out. We'll work out the rest together.",
-            send: "Send message",
+            send: "Request a free quote",
             sending: "Sending…",
             success: "Thanks! Your message is in, I'll reply soon.",
             error: "Something went wrong. Please email me directly at",

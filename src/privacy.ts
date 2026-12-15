@@ -18,7 +18,7 @@ export const privacy: Record<Lang, Policy> = {
     pl: {
         title: "Polityka prywatności",
         description: `Jak ${NAME} przetwarza dane osobowe przesłane przez formularz kontaktowy, e-mail i telefon.`,
-        updated: "Ostatnia aktualizacja: 11 grudnia 2026",
+        updated: "Ostatnia aktualizacja: 15 grudnia 2026",
         back: "← Wróć na stronę główną",
         sections: [
             {
@@ -72,7 +72,7 @@ export const privacy: Record<Lang, Policy> = {
             {
                 title: "Pliki cookies i analityka",
                 blocks: [
-                    "Strona nie używa plików cookies ani narzędzi analitycznych i nie zapisuje niczego w Twojej przeglądarce. Nie podejmuję wobec Ciebie zautomatyzowanych decyzji i nie profiluję Cię.",
+                    "Strona nie używa plików cookies ani narzędzi analitycznych. Jeśli włączysz zapamiętywanie w poradniku, lista ukończonych kroków pozostanie w pamięci lokalnej przeglądarki do wyłączenia tej opcji lub usunięcia danych strony. Nie podejmuję wobec Ciebie zautomatyzowanych decyzji i nie profiluję Cię.",
                 ],
             },
             {
@@ -84,7 +84,7 @@ export const privacy: Record<Lang, Policy> = {
     en: {
         title: "Privacy policy",
         description: `How ${NAME} processes personal data sent through the contact form, by email or by phone.`,
-        updated: "Last updated: 11 December 2026",
+        updated: "Last updated: 15 December 2026",
         back: "← Back to the home page",
         sections: [
             {
@@ -138,7 +138,7 @@ export const privacy: Record<Lang, Policy> = {
             {
                 title: "Cookies and analytics",
                 blocks: [
-                    "This site does not use cookies or analytics tools and does not store anything in your browser. I do not make automated decisions about you or profile you.",
+                    "This site does not use cookies or analytics tools. If you opt in, the guide saves completed steps in local storage until you turn saving off or clear site data. I do not make automated decisions about you or profile you.",
                 ],
             },
             {
