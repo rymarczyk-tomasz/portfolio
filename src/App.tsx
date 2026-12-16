@@ -314,9 +314,10 @@ function About() {
 
 // Treść „O mnie”: sekcja na stronie głównej i podstrona about/.
 function AboutBody() {
-    const { t } = useI18n();
+    const { t, root } = useI18n();
     return (
         <div className="about-grid">
+            <img className="portrait" src={root+"tomasz-rymarczyk.webp"} width="640" height="640" alt={NAME} loading="lazy" />
             <div className="about-text">
                 <p>{t.about.p1}</p>
                 <p>{t.about.p2}</p>

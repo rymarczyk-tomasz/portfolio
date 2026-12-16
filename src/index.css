@@ -1090,3 +1090,8 @@ h1.page-title {
 .panel-preview fieldset:has([value="dashboard"]:checked) .dashboard,
 .panel-preview fieldset:has([value="zgloszenia"]:checked) .zgloszenia,
 .panel-preview fieldset:has([value="raport"]:checked) .raport {display:block}
+.about-grid {grid-template-columns:minmax(180px,30%) 1fr;gap:26px 42px}
+#about {padding:36px 0}
+.portrait {width:100%;height:auto;mask-image:linear-gradient(black 80%,transparent 100%);-webkit-mask-image:linear-gradient(black 80%,transparent 100%)}
+.about-grid .stack {grid-column:1/-1}
+@media(max-width:720px){.about-grid{grid-template-columns:1fr}.portrait{max-width:250px}}
