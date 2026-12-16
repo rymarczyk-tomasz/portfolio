@@ -288,7 +288,7 @@ function Process() {
                 <SectionTitle>{t.process.title}</SectionTitle>
                 <ol className="steps">
                     {t.process.steps.map((step, i) => (
-                        <li key={step.name} className="step">
+                        <li key={step.name} className="process-step">
                             <span className="step-no mono">{String(i + 1).padStart(2, "0")}</span>
                             <h3>{step.name}</h3>
                             <p>{step.text}</p>

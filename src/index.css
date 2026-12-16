@@ -457,23 +457,23 @@ h2.section-title {
     grid-template-columns: repeat(4, 1fr);
     gap: 28px;
 }
-.step {
-    border-top: 3px solid var(--border);
+.process-step {
+    border-top: 2px solid var(--accent);
     padding-top: 18px;
 }
 .step-no {
     display: block;
     color: var(--accent);
     font-weight: 500;
-    font-size: 0.85rem;
-    margin-bottom: 8px;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
 }
-.step h3 {
+.process-step h3 {
     font-size: 1.2rem;
     font-weight: 600;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
 }
-.step p {
+.process-step p {
     margin: 0;
     color: var(--text-2);
     font-size: 0.95rem;
@@ -1050,12 +1050,12 @@ h1.page-title {
 #feedback:empty {display:none}
 .settings progress {width:100%;align-self:center;accent-color:var(--accent)}
 #guide input {width:20px;height:20px;accent-color:var(--accent);vertical-align:middle;cursor:pointer;flex:none}
-.step {display:flex;align-items:flex-start;gap:14px;padding:20px 4px;border-top:1px solid var(--rule)}
-.step input {margin-top:3px}
-.step details {flex:1}
-.step summary {font-weight:600;cursor:pointer;line-height:1.55}
-.step p {margin-top:12px;overflow-wrap:anywhere}
-.step:has(:checked) summary {color:var(--accent)}
+#guide .step:not([hidden]) {display:flex;align-items:flex-start;gap:14px;padding:20px 4px;border-top:1px solid var(--rule)}
+#guide .step input {margin-top:3px}
+#guide .step details {flex:1}
+#guide .step summary {font-weight:600;cursor:pointer;line-height:1.55}
+#guide .step p {margin-top:12px;overflow-wrap:anywhere}
+#guide .step:has(:checked) summary {color:var(--accent)}
 @media(max-width:620px){.settings{grid-template-columns:1fr}.next .btn{white-space:normal}}
 
 .rate {display:block;color:var(--accent);margin-bottom:8px}
@@ -1078,3 +1078,15 @@ h1.page-title {
 .studio {background:radial-gradient(circle at 100% 0%,#eac3ac 16%,transparent 16.2%),#f7e4d7;color:#592a20}
 .studio h3 {font-family:Georgia,serif;font-weight:400;font-style:italic}
 @media (prefers-reduced-motion: reduce) {html:focus-within,html {scroll-behavior:auto}}
+
+.panel-preview fieldset {border:0;min-width:0;margin:0;padding:0}
+.panel-preview legend {font-size:.92rem;color:var(--muted);margin-bottom:8px}
+.panel-preview label {display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:10px 12px;border-radius:var(--radius);font-weight:600}
+.panel-preview input {accent-color:var(--accent)}
+.panel-preview label:has(:checked) {background:var(--bg-2);color:var(--accent-2)}
+.panel-preview figure {margin:14px 0 32px}
+.panel-preview img {display:block;width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--border);margin-bottom:10px}
+.panel-preview fieldset:has(:checked) figure {display:none}
+.panel-preview fieldset:has([value="dashboard"]:checked) .dashboard,
+.panel-preview fieldset:has([value="zgloszenia"]:checked) .zgloszenia,
+.panel-preview fieldset:has([value="raport"]:checked) .raport {display:block}

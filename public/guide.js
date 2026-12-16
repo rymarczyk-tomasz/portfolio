@@ -1,7 +1,7 @@
 const el = (id) => document.getElementById(id);
 const pl = document.documentElement.lang === "pl";
 const url = new URL(location.href);
-const steps = [...document.querySelectorAll(".step")];
+const steps = [...document.querySelectorAll("#guide .step")];
 const project = el("project"),
     plan = el("plan"),
     save = el("save");

@@ -1,3 +1,4 @@
+import { PanelGallery } from "./PanelGallery";
 import {Examples} from "./Examples";
 import { topics, articles } from "./articles";
 import { useI18n } from "./i18n";
@@ -182,6 +183,7 @@ export function Resource({ page }: { page: SubPage }) {
                 </>
             )}
             {parts.map((part, i) => (i % 2 ? <p key={i}>{part}</p> : <h2 key={i}>{part}</h2>))}
+            {page === "story" && <PanelGallery />}
             {page === "website" && <Examples />}
             {page === "guide" && <Guide />}
             {samples.map((p) => (
