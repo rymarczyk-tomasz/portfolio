@@ -13,7 +13,6 @@ export type SubPage =
     | "hosting"
     | "costs"
     | (typeof offers)[number]
-    | "events"
     | "guide"
     | "story"
     | "pricing"
@@ -40,7 +39,6 @@ export const PAGE_PATH: Record<SubPage, Record<Lang, string>> = {
     apps: { pl: "aplikacje-dla-firm/", en: "en/business-apps/" },
     story: { pl: "realizacje/street-show/", en: "en/work/street-show/" },
     pricing: { pl: "wycena/", en: "en/pricing/" },
-    events: { pl: "system-obslugi-wydarzen/", en: "en/event-management/" },
     guide: { pl: "poradnik/", en: "en/guide/" },
     about: { pl: "about/", en: "en/about/" },
     contact: { pl: "contact/", en: "en/contact/" },

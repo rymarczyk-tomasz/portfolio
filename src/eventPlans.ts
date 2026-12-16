@@ -1,4 +1,4 @@
-export const launchFee = 1500;
+export const launchFee = 4000;
 export const eventPlans = [
     { id: "start", name: "Start", licence: 1500, monthly: 250, hours: 1 },
     { id: "standard", name: "Standard", licence: 2500, monthly: 350, hours: 2 },

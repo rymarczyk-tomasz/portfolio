@@ -1,4 +1,3 @@
-import { Events } from "./Events";
 import { PanelGallery } from "./PanelGallery";
 import { Examples } from "./Examples";
 import { topics, articles, related } from "./articles";
@@ -11,16 +10,6 @@ import { Guide } from "./Guide";
 
 export const resources = {
     ...articles,
-    events: {
-        pl: [
-            "System do obsługi zlotów i wystaw samochodowych",
-            "Zbieraj zgłoszenia aut ze zdjęciami i obsługuj je w panelu organizatora. Wybierz zakres od prostych zapisów po kontrolę wjazdu telefonem bez internetu.",
-        ],
-        en: [
-            "Event management for car meets and motor shows",
-            "Collect vehicle applications with photos and review them in one place. Choose from simple registration to offline QR entry checks on phones.",
-        ],
-    },
     website: {
         pl: [
             "Strony internetowe dla firm w Elblągu",
@@ -151,7 +140,7 @@ export function Resource({ page }: { page: SubPage }) {
     const [title, lead, ...parts] = resources[page as keyof typeof resources][lang];
     const home = root + (pl ? "" : "en/");
     const destination = related[page as keyof typeof related];
-    const service = page === "story" ? "events" : page;
+    const service = page === "story" ? "landing" : page;
     const samples = projects.filter((p) =>
         page === "apps"
             ? ["calculator", "factoryops"].includes(p.slug)
@@ -166,17 +155,6 @@ export function Resource({ page }: { page: SubPage }) {
             </a>
             <h1 className="page-title">{title}</h1>
             <p className="intro">{lead}</p>
-            {page === "events" && <Events />}
-            {(page === "story" || page === "pricing") && (
-                <p>
-                    <a className="more" href={root + PAGE_PATH.events[lang]}>
-                        {pl
-                            ? "Organizujesz zlot? Zobacz pakiety i koszty obsługi wydarzenia"
-                            : "Planning a car meet? Compare event packages and costs"}{" "}
-                        →
-                    </a>
-                </p>
-            )}
             {page === "pricing" && <Pricing />}
             {page in rates && (
                 <p className="rate">
@@ -247,15 +225,10 @@ export function Resource({ page }: { page: SubPage }) {
                 >
                     {pl ? "Poproś o bezpłatną wycenę" : "Request a free quote"}
                 </a>
-                {page !== "guide" && page !== "events" && (
+                {page !== "guide" && (
                     <a
                         className="more"
-                        href={
-                            root +
-                            PAGE_PATH.guide[lang] +
-                            "?project=" +
-                            (page === "shop" ? "shop" : page === "apps" ? "app" : page === "story" ? "events" : "site")
-                        }
+                        href={root + PAGE_PATH.guide[lang] + "?project=" + (page === "shop" ? "shop" : page === "apps" ? "app" : "site")}
                     >
                         {pl ? "Poradnik klienta" : "Client guide"}
                     </a>

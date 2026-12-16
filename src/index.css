@@ -1173,20 +1173,3 @@ h1.page-title {
     .mobile-menu a:first-child::after { content: "→"; margin-left: auto; }
     .header:has(.mobile-menu[open]) { z-index: 30; }
 }
-
-.event-plans {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.event-plans > div {display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);padding:16px;border-radius:var(--radius)}
-.event-plans strong {margin:8px 0;color:var(--accent)}
-.event-plans small {margin-top:auto;color:var(--muted)}
-.event-calc {min-width:0;margin:20px 0;padding:clamp(16px,4vw,32px);border:0;border-radius:var(--radius)}
-.event-calc legend {float:left;width:100%;margin-bottom:12px}
-.event-calc label {display:inline-flex;gap:6px;align-items:center;padding:10px 8px;cursor:pointer}
-.event-calc input {accent-color:var(--accent);width:18px;height:18px;margin:0}
-.event-calc label:has(:checked) {color:var(--accent);font-weight:600}
-.event-calc:has(:checked) .plan-total {display:none}
-.event-calc:has([value="start"]:checked) .start,.event-calc:has([value="standard"]:checked) .standard,.event-calc:has([value="pro"]:checked) .pro {display:block}
-.plan-total dl div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:10px 0;border-top:1px solid var(--border)}
-.plan-total dd {margin:0;font-weight:600}
-.plan-total dl div:nth-child(4) {font-size:1.2rem;color:var(--accent)}
-.plan-total .btn {white-space:normal}
-@media(max-width:740px){.event-plans {grid-template-columns:1fr}}

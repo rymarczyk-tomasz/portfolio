@@ -1,4 +1,3 @@
-import { eventPlans, eventCosts } from "./eventPlans";
 import { useEffect, useState, type ReactNode } from "react";
 import { I18nProvider, useI18n, type Lang } from "./i18n";
 import { projects, stack, type Project } from "./data/projects";
@@ -218,15 +217,6 @@ function Services() {
                                 </article>
                             );
                         })}
-                        <article className="service-row">
-                            <h3><a className="more" href={root + PAGE_PATH.events[lang]}>{lang === "pl" ? "System do obsługi wydarzeń" : "Event management system"}</a></h3>
-                            <div className="service-desc">
-                                <strong className="rate">{lang === "pl" ? `Pierwszy rok od ${eventCosts(eventPlans[0]).first} zł` : `First year from PLN ${eventCosts(eventPlans[0]).first}`}</strong>
-                                <p className="service-for">{lang === "pl" ? "Zloty i wystawy motoryzacyjne" : "Car meets and motor shows"}</p>
-                                <p className="service-points">{lang === "pl" ? "Od formularza zgłoszeń po weryfikację wjazdu kodem QR w pakietach Standard i Pro." : "From registrations to QR entry checks on Standard and Pro."}</p>
-                                <a className="more" href={root + PAGE_PATH.events[lang] + "#calculator"}>{lang === "pl" ? "Porównaj koszty sezonów" : "Compare annual costs"}</a>
-                            </div>
-                        </article>
                     </div>
                     <div className="services-cta">
                         <p>{t.services.cta} <a className="more" href={root + PAGE_PATH.pricing[lang]}>{lang === "pl" ? "Cennik i kalkulator" : "Pricing calculator"}</a></p>
@@ -510,24 +500,10 @@ function chooseService(index: number) {
 }
 
 function Page() {
-    const { lang, root, t } = useI18n();
-    const eventLabel = t.contact.types[t.contact.types.length - 1];
+    const { lang, root } = useI18n();
     const pl = lang === "pl";
     useEffect(() => {
         const params = new URLSearchParams(location.search);
-        if (params.get("service") === "events") {
-            const select = document.querySelector<HTMLSelectElement>("select#type");
-            if (select) select.value = eventLabel;
-            const message = document.querySelector<HTMLTextAreaElement>("#message");
-            const plan = eventPlans.find(p => p.id === params.get("plan"));
-            if (message && !message.value && plan) {
-                const { first, annual } = eventCosts(plan);
-                message.value = pl
-                    ? `Dzień dobry, proszę o wycenę systemu do obsługi wydarzenia w pakiecie ${plan.name}.\nPierwszy rok od ${first} zł, odnowienie przy obecnych stawkach od ${annual} zł.\n\nTermin, miejsce i przewidywana liczba aut: `
-                    : `Hello, please quote the ${plan.name} event package.\nFirst year from PLN ${first}, renewal at current rates from PLN ${annual}.\n\nDate, venue and estimated vehicle count: `;
-            }
-            return;
-        }
         const index = offers.findIndex(key => key === params.get("service"));
         if (index < 0) return;
         chooseService(index);
@@ -539,7 +515,7 @@ function Page() {
         if (params.get("setup") === "1") lines.push(pl ? `Konfiguracja domeny i hostingu od ${setupFee} zł` : `Setup from PLN ${setupFee}`);
         if (params.get("care") === "1") lines.push(pl ? `Opieka przez rok od ${rates[key].care} zł/mies.` : `Annual care from PLN ${rates[key].care}/month`);
         field.value = lines.join("\n") + "\n\n";
-    }, [lang, pl, eventLabel]);
+    }, [lang, pl]);
     return (
         <>
             <Header />
