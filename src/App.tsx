@@ -34,6 +34,37 @@ function LangSwitch({ paths = { pl: "", en: "en/" } }: { paths?: Record<Lang, st
     );
 }
 
+function MobileMenu({ page }: { page?: SubPage }) {
+    const { t, lang, root } = useI18n();
+    const pl = lang === "pl";
+    const home = useHome();
+    const section = page ? home : "";
+    return (
+        <details className="mobile-menu">
+            <summary>
+                <span aria-hidden="true" />
+                Menu
+            </summary>
+            <nav aria-label={pl ? "Nawigacja główna" : "Main navigation"}>
+                <a href={root + PAGE_PATH.guide[lang]} aria-current={page === "guide" ? "page" : undefined}>
+                    {pl ? "Poradnik klienta" : "Client guide"}
+                </a>
+                <a href={root + PAGE_PATH.library[lang]} aria-current={page === "library" ? "page" : undefined}>
+                    {pl ? "Baza wiedzy" : "Resources"}
+                </a>
+                <a href={root + PAGE_PATH.pricing[lang]} aria-current={page === "pricing" ? "page" : undefined}>
+                    {pl ? "Cennik i kalkulator" : "Pricing calculator"}
+                </a>
+                <a href={section + "#services"}>{t.nav.services}</a>
+                <a href={section + "#projects"}>{t.nav.projects}</a>
+                <a href={section + "#about"}>{t.nav.about}</a>
+                <a href={section + "#faq"}>{t.nav.faq}</a>
+                <a href={section + "#contact"}>{pl ? "Kontakt i wycena" : "Contact and quote"}</a>
+            </nav>
+        </details>
+    );
+}
+
 function Header() {
     const { t, lang, root } = useI18n();
     const [scrolled, setScrolled] = useState(false);
@@ -68,6 +99,7 @@ function Header() {
                     {t.nav.quote}
                 </a>
                 <LangSwitch />
+                <MobileMenu />
             </div>
         </header>
     );
@@ -567,6 +599,7 @@ function SubPageLayout({ page, children }: { page: SubPage; children: ReactNode 
                         <span className="logo-name">{NAME}</span>
                     </a>
                     <LangSwitch paths={PAGE_PATH[page]} />
+                    <MobileMenu page={page} />
                 </div>
             </header>
             <main className="section">{children}</main>

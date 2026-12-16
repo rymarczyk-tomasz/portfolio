@@ -1112,3 +1112,64 @@ h1.page-title {
 .settings label {padding:6px 0;cursor:pointer}
 .settings select,.field input,.field select,.field textarea {font-size:16px}
 @media(max-width:740px){.estimate:not([hidden]){grid-template-columns:1fr}.estimate-options{padding-bottom:4px}}
+
+.mobile-menu { display: none; }
+@media (max-width: 1020px) {
+    .header-inner { gap: 12px; }
+    .mobile-menu { display: block; }
+    .mobile-menu summary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 0 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        cursor: pointer;
+        font: 600 .9rem var(--sans);
+        list-style: none;
+    }
+    .mobile-menu summary::-webkit-details-marker { display: none; }
+    .mobile-menu summary span,
+    .mobile-menu summary span::before,
+    .mobile-menu summary span::after {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: var(--accent);
+        border-radius: 2px;
+    }
+    .mobile-menu summary span::before,
+    .mobile-menu summary span::after { content: ""; transform: translateY(-6px); }
+    .mobile-menu summary span::after { transform: translateY(4px); }
+    .mobile-menu[open] summary { border-color: var(--accent); color: var(--accent); }
+    .mobile-menu[open] summary span { background: transparent; }
+    .mobile-menu[open] summary span::before { transform: rotate(45deg); }
+    .mobile-menu[open] summary span::after { transform: translateY(-2px) rotate(-45deg); }
+    .mobile-menu nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        max-height: calc(100vh - 70px);
+        max-height: calc(100dvh - 70px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 4px max(20px, calc((100% - 620px) / 2)) max(16px, env(safe-area-inset-bottom));
+        background: var(--bg);
+        box-shadow: 0 16px 24px #0002, 0 100vh 0 100vh #11151a66; clip-path: inset(0 0 -100vh);
+        border-radius: 0 0 10px 10px;
+    }
+    .mobile-menu a {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        border-top: 1px solid var(--border);
+        font-weight: 500;
+        text-decoration: none;
+    }
+    .mobile-menu a:first-child, .mobile-menu a[aria-current], .mobile-menu a:hover { color: var(--accent); }
+    .mobile-menu a:first-child::after { content: "→"; margin-left: auto; }
+    .header:has(.mobile-menu[open]) { z-index: 30; }
+}
