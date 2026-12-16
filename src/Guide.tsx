@@ -189,6 +189,33 @@ export function Guide() {
             ),
         ],
         [
+            "event-config",
+            "events",
+            t("Przygotuj edycję i dostęp do serwera", "Prepare the edition and server access"),
+            t(
+                "Potwierdź wariant serwera z wyceny przed zakupem. Ustalmy dostęp administracyjny do VPS, domenę i adres nadawcy powiadomień. Prześlij datę, lokalizację, limit miejsc, zasady kwalifikacji i regulamin. Przy ewidencji przelewów przygotuj też kwotę oraz termin wpłaty.",
+                "Confirm server specifications before buying. Arrange VPS access, domain and sender address. Provide the date, location, capacity, selection rules and terms. For transfer tracking, include the fee and deadline.",
+            ),
+        ],
+        [
+            "event-team",
+            "events",
+            t("Przetestuj zgłoszenie z zespołem", "Test an application with your team"),
+            t(
+                "Przygotuj listę organizatorów i ich ról. Dodaj zgłoszenie testowe ze zdjęciem, sprawdź wiadomości i widok w panelu. W Standard i Pro przejdź też przez akceptację, oznaczenie testowej wpłaty i wydanie wejściówki.",
+                "List staff and roles. Submit a test vehicle with a photo, then check emails and the dashboard. For Standard and Pro, test approval, marking a test transfer and issuing a pass.",
+            ),
+        ],
+        [
+            "event-gate",
+            "events",
+            t("Przygotuj bramę w Standard i Pro", "Prepare the gate on Standard and Pro"),
+            t(
+                "W pakiecie Start pomiń ten krok. Przed wydarzeniem pobierz aktualną listę na każdy telefon obsługi. Wyłącz internet, zeskanuj wejściówkę testową, przywróć połączenie i sprawdź zapis wjazdu w panelu. Przygotuj naładowane urządzenia oraz wydruk listy awaryjnej.",
+                "Skip this for Start. Download the latest list on each gate phone, disconnect, scan a test pass, reconnect and verify the entry record. Charge devices and print a backup list.",
+            ),
+        ],
+        [
             "launch",
             "all",
             t("Wspólnie sprawdzamy wersję testową", "Review the staging site together"),
@@ -221,6 +248,7 @@ export function Guide() {
                     <select id="project">
                         <option value="site">{t("Strona statyczna", "Static site")}</option>
                         <option value="shop">{t("Sklep", "Shop")}</option>
+                        <option value="events">{t("Zlot lub wystawa", "Car meet or show")}</option>
                         <option value="app">{t("Aplikacja", "App")}</option>
                     </select>
                 </label>
