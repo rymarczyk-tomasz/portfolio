@@ -1,7 +1,7 @@
 import { useI18n } from "./i18n";
 import { EMAIL } from "./config";
 
-const hosting = "https://www.hostinger.com/pl/hosting";
+const hosting = "https://www.hostinger.com/pl?REFERRALCODE=MK8TRYMAROKM";
 const sharing = "https://www.hostinger.com/support/1583535-how-to-create-multiple-logins-to-your-account-at-hostinger-for-friends-or-customers/";
 
 export function Guide() {
@@ -197,9 +197,14 @@ export function Guide() {
                     <details>
                         <summary>{title}</summary>
                         <p>{body}</p>
+                        {url === hosting && (
+                            <p className="small muted">
+                                {t("Jeśli skorzystasz z tego linku i dokonasz zakupu, mogę otrzymać prowizję.", "I may earn a commission if you purchase through this link.")}
+                            </p>
+                        )}
                         {url && (
-                            <a href={url} target="_blank" rel="noopener noreferrer" className="more">
-                                {id === "access" ? t("Instrukcja udostępniania", "Sharing instructions") : "Hostinger"} ↗
+                            <a href={url} target="_blank" rel={url === hosting ? "sponsored noopener noreferrer" : "noopener noreferrer"} className="more">
+                                {id === "access" ? t("Instrukcja udostępniania", "Sharing instructions") : t("Hostinger (link partnerski)", "Hostinger (referral link)")} ↗
                             </a>
                         )}
                     </details>
