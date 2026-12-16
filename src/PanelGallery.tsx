@@ -12,7 +12,7 @@ export function PanelGallery() {
     return (
         <section className="panel-preview">
             <h2>{pl ? "Panel organizatora" : "Organiser dashboard"}</h2>
-            <p>{pl ? "Zobacz, jak organizator obsługuje wydarzenie. Zrzuty przedstawiają wersję demonstracyjną z przykładowymi danymi." : "Explore the organiser tools. These screenshots use demonstration data."}</p>
+            <p>{pl ? "Zobacz, jak organizator obsługuje wydarzenie. Zrzuty przedstawiają wersję demonstracyjną z przykładowymi danymi. Grafiki samochodów wygenerowano przy użyciu AI." : "Explore the organiser tools. These screenshots use demonstration data and AI-generated car images."}</p>
             <fieldset>
                 <legend>{pl ? "Wybierz widok" : "Choose a view"}</legend>
                 {screens.map((screen, i) => (
