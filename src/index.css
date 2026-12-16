@@ -1043,6 +1043,12 @@ h1.page-title {
 .sample, .sample img { display: block; margin: 24px auto 10px; width: 100%; border-radius: var(--radius); }
 .next { display:flex; flex-wrap:wrap; align-items:center; gap:20px; margin-top:36px; }
 #guide [hidden] {display:none}
+/* Zarezerwuj miejsce na ustawienia domyślnego projektu przed startem guide.js. */
+@media (scripting: enabled) {
+    #guide .settings[hidden] {display:grid;visibility:hidden}
+    #guide .settings[hidden] #server {display:none}
+    #guide #count {min-height:1lh}
+}
 .settings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--bg-2);padding:22px;border-radius:var(--radius);margin:28px 0;}
 .settings select {display:block;width:100%;margin-top:6px;padding:10px;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);}
 .settings button {text-align:left;background:none;border:0;font:inherit;cursor:pointer;padding:0;}
