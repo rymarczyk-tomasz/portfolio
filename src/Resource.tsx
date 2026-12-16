@@ -1,9 +1,14 @@
+import {Examples} from "./Examples";
+import { topics, articles } from "./articles";
 import { useI18n } from "./i18n";
 import { PAGE_PATH, type SubPage } from "./pages";
 import { projects } from "./data/projects";
+import { Pricing } from "./Pricing";
+import { rates, rateLabel } from "./prices";
 import { Guide } from "./Guide";
 
 export const resources = {
+    ...articles,
     website: {
         pl: [
             "Strony internetowe dla firm w Elblągu",
@@ -148,7 +153,36 @@ export function Resource({ page }: { page: SubPage }) {
             </a>
             <h1 className="page-title">{title}</h1>
             <p className="intro">{lead}</p>
+            {page === "pricing" && <Pricing />}
+            {page in rates && (
+                <p className="rate">
+                    {rateLabel(page as keyof typeof rates, lang)} ·{" "}
+                    <a className="more" href={root + PAGE_PATH.pricing[lang] + "?service=" + page}>
+                        {pl ? "Oblicz koszt pierwszego roku" : "Estimate first-year cost"}
+                    </a>
+                </p>
+            )}
+            {page === "story" && (
+                <>
+                    <div className="rates">
+                        <div>
+                            <strong>22</strong>
+                            {pl ? "zgłoszenia aut" : "vehicle applications"}
+                        </div>
+                        <div>
+                            <strong>3</strong>
+                            {pl ? "osoby korzystające z panelu, w tym ja" : "dashboard users, including me"}
+                        </div>
+                    </div>
+                    <p>
+                        {pl
+                            ? "Stan na 16 grudnia 2026 r. Samodzielnie zaprojektowałem i wykonałem system, korzystając ze wsparcia AI."
+                            : "As of 16 December 2026. I designed and built the system myself with AI assistance."}
+                    </p>
+                </>
+            )}
             {parts.map((part, i) => (i % 2 ? <p key={i}>{part}</p> : <h2 key={i}>{part}</h2>))}
+            {page === "website" && <Examples />}
             {page === "guide" && <Guide />}
             {samples.map((p) => (
                 <a key={p.slug} href={p.live} className="more sample">
@@ -161,8 +195,24 @@ export function Resource({ page }: { page: SubPage }) {
                     Street Show →
                 </a>
             )}
+            {page === "library" ? (
+                <nav className="reading">
+                    {topics.map((key) => (
+                        <a key={key} className="more" href={root + PAGE_PATH[key][lang]}>
+                            {articles[key][lang][0]} →
+                        </a>
+                    ))}
+                </nav>
+            ) : (
+                <a className="more" href={root + PAGE_PATH.library[lang]}>
+                    {pl ? "Baza wiedzy" : "Resources"} →
+                </a>
+            )}
             <div className="next">
-                <a className="btn btn-primary" href={home + (["guide", "pricing"].includes(page) ? "" : "?service=" + service) + "#contact"}>
+                <a
+                    className="btn btn-primary"
+                    href={home + (page in articles || ["guide", "pricing"].includes(page) ? "" : "?service=" + service) + "#contact"}
+                >
                     {pl ? "Poproś o bezpłatną wycenę" : "Request a free quote"}
                 </a>
                 {page !== "guide" && (

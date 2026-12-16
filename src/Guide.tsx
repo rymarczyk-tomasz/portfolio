@@ -1,7 +1,7 @@
 import { useI18n } from "./i18n";
 import { EMAIL } from "./config";
 
-const hosting = "https://www.hostinger.com/pl?REFERRALCODE=MK8TRYMAROKM";
+const hosting = "https://www.hostinger.com/pl/hosting";
 const sharing = "https://www.hostinger.com/support/1583535-how-to-create-multiple-logins-to-your-account-at-hostinger-for-friends-or-customers/";
 
 export function Guide() {
@@ -60,8 +60,8 @@ export function Guide() {
             "vps",
             t("Sprawdź konfigurację VPS", "Check the VPS configuration"),
             t(
-                "Zamów VPS tylko po ustaleniu administratora, aktualizacji i kopii. Porównaj z wyceną liczbę procesorów wirtualnych, RAM, dysk, region, system i odnowienie. Pomiń dodatkowe panele. Konfigurację serwera wykonuje administrator.",
-                "Confirm who manages updates and backups first. Match vCPU, memory, disk, region, OS and renewal to your quote. Skip extra panels. Leave setup to the administrator.",
+                "W standardowym VPS Hostinger aktualizacje Ubuntu nadzoruje administrator serwera. Narzędzia AI mogą pomóc w konserwacji. Zamów VPS tylko po ustaleniu administratora, aktualizacji i kopii. Porównaj z wyceną liczbę procesorów wirtualnych, RAM, dysk, region, system i odnowienie. Pomiń dodatkowe panele. Konfigurację serwera wykonuje administrator.",
+                "Standard Hostinger VPS plans are self-managed. AI tools may help with maintenance. Confirm who manages updates and backups first. Match vCPU, memory, disk, region, OS and renewal to your quote. Skip extra panels. Leave setup to the administrator.",
             ),
         ],
         [
@@ -155,6 +155,12 @@ export function Guide() {
     ];
     return (
         <div id="guide">
+            <p>
+                {t(
+                    "Dostawcę wybierasz samodzielnie. Hostinger to przykład. Jeśli masz już hosting, zaznacz go poniżej, a sprawdzę, czy wystarczy.",
+                    "Choose any provider. Hostinger is an example. If you have hosting, select it below and I’ll check compatibility.",
+                )}
+            </p>
             <div className="settings" hidden>
                 <label>
                     {t("Rodzaj projektu", "Project")}
@@ -197,14 +203,10 @@ export function Guide() {
                     <details>
                         <summary>{title}</summary>
                         <p>{body}</p>
-                        {url === hosting && (
-                            <p className="small muted">
-                                {t("Jeśli skorzystasz z tego linku i dokonasz zakupu, mogę otrzymać prowizję.", "I may earn a commission if you purchase through this link.")}
-                            </p>
-                        )}
+
                         {url && (
-                            <a href={url} target="_blank" rel={url === hosting ? "sponsored noopener noreferrer" : "noopener noreferrer"} className="more">
-                                {id === "access" ? t("Instrukcja udostępniania", "Sharing instructions") : t("Hostinger (link partnerski)", "Hostinger (referral link)")} ↗
+                            <a href={url} target="_blank" rel="noopener noreferrer" className="more">
+                                {id === "access" ? t("Instrukcja udostępniania", "Sharing instructions") : "Hostinger"} ↗
                             </a>
                         )}
                     </details>

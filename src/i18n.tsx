@@ -80,11 +80,11 @@ export const dict = {
             items: [
                 {
                     q: "Ile kosztuje strona?",
-                    a: "Każdą wycenę przygotowuję indywidualnie, bo zależy od zakresu: liczby podstron, funkcji i integracji. Po krótkiej rozmowie dostajesz konkretną kwotę, zanim zaczniemy pracę. Wycena jest bezpłatna i do niczego nie zobowiązuje.",
+                    a: "Landing page od 1200 zł, strona firmowa od 2200 zł, sklep od 4500 zł. Aplikacje wyceniam indywidualnie. Wycena jest bezpłatna.",
                 },
                 {
                     q: "Ile trwa wykonanie?",
-                    a: "To też zależy od zakresu. Prosta strona firmowa powstaje szybciej niż sklep z płatnościami. Termin ustalamy na starcie, razem z wyceną.",
+                    a: "Orientacyjnie 5–10 dni dla landing page, 2–3 tygodnie dla strony firmowej i 3–6 tygodni dla sklepu. Termin potwierdzam po ustaleniu zakresu.",
                 },
                 {
                     q: "Czy pomożesz z domeną i hostingiem?",
@@ -100,11 +100,11 @@ export const dict = {
                 },
                 {
                     q: "Co po uruchomieniu strony?",
-                    a: "Zostaję do dyspozycji przy poprawkach i rozwoju strony. Jeśli chcesz, możemy ustalić stałą opiekę.",
+                    a: "Możesz zlecać pojedyncze zmiany lub wybrać opiekę od 100 zł miesięcznie dla landing page, od 150 zł dla strony firmowej i od 300 zł dla sklepu lub aplikacji.",
                 },
                 {
                     q: "Czy wystawiasz fakturę?",
-                    a: "Tak. Na życzenie wystawiam fakturę bez VAT, bo jestem zwolniony z VAT. Kwota z wyceny jest więc kwotą końcową, bez doliczania podatku.",
+                    a: "Tak, na życzenie. Rozliczam się w ramach działalności nierejestrowanej. Kwota uzgodniona w wycenie jest końcowa dla ustalonego zakresu.",
                 },
                 {
                     q: "Czy pracujesz tylko w Elblągu?",
@@ -216,11 +216,11 @@ export const dict = {
             items: [
                 {
                     q: "How much does a website cost?",
-                    a: "Every quote is individual, because it depends on scope: number of pages, features and integrations. After a short conversation you get a specific figure before any work starts. The quote is free and comes with no obligation.",
+                    a: "Landing pages start at PLN 1200, business sites at PLN 2200 and shops at PLN 4500. Apps are quoted individually. Quotes are free.",
                 },
                 {
                     q: "How long does it take?",
-                    a: "That depends on scope too. A simple business site is quicker than a shop with payments. We agree on the deadline at the start, together with the quote.",
+                    a: "Allow 5–10 days for a landing page, 2–3 weeks for a business site and 3–6 weeks for a shop. I confirm timing after scoping.",
                 },
                 {
                     q: "Will you help with the domain and hosting?",
@@ -236,11 +236,11 @@ export const dict = {
                 },
                 {
                     q: "What happens after launch?",
-                    a: "I stay available for fixes and further development. If you like, we can agree on ongoing maintenance.",
+                    a: "One-off work or monthly maintenance from PLN 100 for landing pages, PLN 150 for business sites and PLN 300 for shops or apps.",
                 },
                 {
                     q: "Do you issue invoices?",
-                    a: "Yes. On request I issue an invoice without VAT, as I'm VAT-exempt. The quoted amount is the final amount, with no tax added on top.",
+                    a: "Yes, on request. I operate under Poland’s unregistered business arrangement. The agreed price is final for the agreed scope.",
                 },
                 {
                     q: "Do you only work in Elbląg?",

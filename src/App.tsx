@@ -5,6 +5,7 @@ import { ContactForm } from "./components/ContactForm";
 import { GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon } from "./components/Icons";
 import { EMAIL, GITHUB, LINKEDIN, NAME, PHONE, PHONE_DISPLAY } from "./config";
 import { privacy } from "./privacy";
+import {rateLabel} from "./prices";
 import { offers, PAGE_PATH, rootFor, type SubPage } from "./pages";
 import streetshowHero from "./assets/projects/streetshow-hero.webp";
 import { shotSrcSet } from "./shots";
@@ -171,6 +172,7 @@ function Services() {
                                 <article key={s.name} className="service-row">
                                     <h3><a className="more" href={root + PAGE_PATH[offers[i]][lang]}>{s.name}</a></h3>
                                     <div className="service-desc">
+                                        <strong className="rate">{rateLabel(offers[i],lang)}</strong>
                                         <p className="service-for">{s.forWhom}</p>
                                         <p className="service-points">{s.points.join(" · ")}</p>
                                         <a className="more" href="#contact" onClick={() => chooseService(i)}>{lang === "pl" ? "Zapytaj o wycenę" : "Get a quote"}</a>
@@ -185,7 +187,7 @@ function Services() {
                         })}
                     </div>
                     <div className="services-cta">
-                        <p>{t.services.cta} <a className="more" href={root + PAGE_PATH.pricing[lang]}>{lang === "pl" ? "Od czego zależy cena?" : "How pricing works"}</a></p>
+                        <p>{t.services.cta} <a className="more" href={root + PAGE_PATH.pricing[lang]}>{lang === "pl" ? "Cennik i kalkulator" : "Pricing calculator"}</a></p>
                         <a href="#contact" className="btn btn-primary">
                             {t.services.ctaButton}
                         </a>
@@ -509,6 +511,7 @@ function Footer() {
                 </span>
                 <nav className="footer-nav" aria-label={t.footerNav.label}>
                     <a href={root + PAGE_PATH.guide[lang]}>{lang === "pl" ? "Poradnik" : "Guide"}</a>
+                    <a href={root + PAGE_PATH.library[lang]}>{lang === "pl" ? "Baza wiedzy" : "Resources"}</a>
                     <a href={root + PAGE_PATH.about[lang]}>{t.footerNav.about}</a>
                     <a href={root + PAGE_PATH.contact[lang]}>{t.footerNav.contact}</a>
                     <a href={root + PAGE_PATH.privacy[lang]} rel="privacy-policy">

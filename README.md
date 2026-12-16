@@ -63,8 +63,12 @@ Po `npm run build` uruchom `npm run preview`. Nowe podstrony korzystają z prere
 3. Kliknij „Kopiuj link do wariantu”. Przykład dla sklepu z własną domeną to `/poradnik/?project=shop&plan=managed&domain=1`. Link nie przenosi zaznaczonych kroków ani danych klienta.
 4. Do wyceny dołącz konkretny plan, okres, koszty odnowień, parametry bazy i osobę odpowiedzialną za utrzymanie. Przed wysłaniem sprawdź ofertę dostawcy.
 
-Teksty i adresy dostawcy zmienisz w `src/Guide.tsx`. Stała `hosting` zawiera link polecający do Hostinger. Przy zakupie domeny i hostingu strona wyświetla informację o możliwej prowizji i oznacza link jako sponsored. Instrukcja udostępniania prowadzi bezpośrednio do pomocy. Skrypt `public/guide.js` przechowuje postęp osobno dla typu projektu w tej samej przeglądarce po wybraniu zapisu. Wyłączenie zapisu usuwa wszystkie zapisane warianty.
+Teksty i adresy dostawcy zmienisz w `src/Guide.tsx`. Hostinger jest opcjonalny. Publiczny poradnik nie zawiera kodu polecającego. Instrukcja udostępniania prowadzi bezpośrednio do pomocy. Skrypt `public/guide.js` przechowuje postęp osobno dla typu projektu w tej samej przeglądarce po wybraniu zapisu. Wyłączenie zapisu usuwa wszystkie zapisane warianty.
 
 Opisy usług i metadane pochodzą z `src/Resource.tsx`. Przy zmianie kolejności usług zachowaj zgodność listy offers w `src/pages.ts`, kart usług i pierwszych czterech opcji formularza w `src/i18n.tsx`.
 
 Przed publikacją przetestuj odbiór wiadomości z formularza na docelowym hostingu. Jeśli brak klucza Web3Forms, formularz wyjaśnia, że wysłanie odbywa się w programie pocztowym.
+
+## Cennik i baza wiedzy
+
+Stawki, czas i limity zmian są w `src/prices.ts`. Przy zmianach sprawdź też odpowiedzi FAQ w `src/i18n.tsx` i przykład roczny w `src/articles.ts`. Kalkulator na `/wycena/` sumuje wdrożenie, opcjonalną konfigurację oraz dwanaście miesięcy opieki bez opłat dostawców. Dla aplikacji pokazuje tylko dodatki. Artykuły są dostępne pod `/baza-wiedzy/`. Koncepcje na stronie usługi są fikcyjne. Statystyki Street Show w `src/Resource.tsx` mają datę pomiaru.
