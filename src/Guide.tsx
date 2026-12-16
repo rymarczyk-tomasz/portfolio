@@ -2,11 +2,33 @@ import { useI18n } from "./i18n";
 import { EMAIL } from "./config";
 
 const hosting = "https://www.hostinger.com/pl/hosting";
-const sharing = "https://www.hostinger.com/support/1583535-how-to-create-multiple-logins-to-your-account-at-hostinger-for-friends-or-customers/";
+const sharing = "https://www.hostinger.com/support/1583777-how-to-share-access-to-your-account-at-hostinger/";
 
 export function Guide() {
     const { lang, root } = useI18n();
     const t = (pl: string, en: string) => (lang === "pl" ? pl : en);
+    const accessSteps = [
+        t(
+            "W hPanel kliknij ikonę profilu → Udostępnianie konta (Account Sharing) → Przyznaj dostęp (Give access).",
+            "In hPanel open your profile → Account Sharing → Give access.",
+        ),
+        t(
+            "Wpisz adres konta Hostinger, który podam w wiadomości dotyczącej wdrożenia. Jeśli go nie masz, poproś mnie o niego przed wysłaniem zaproszenia.",
+            "Enter the Hostinger account email I send privately for this deployment. Ask me for it if you haven’t received it.",
+        ),
+        t(
+            "Wybierz rolę Współpracownik (Collaborator), bez uprawnień do zakupów. Zaznacz właściwy hosting. Dostęp do samej domeny nie pozwala wgrać plików strony.",
+            "Choose Collaborator without purchasing privileges. Select the hosting plan. Domain access alone does not allow website uploads.",
+        ),
+        t(
+            "Domenę dodaj tylko po uzgodnieniu zmian DNS. Sprawdź listę udostępnianych stron. Jeśli pakiet zawiera inne projekty, wstrzymaj zaproszenie i ustalmy zakres.",
+            "Include the domain only for agreed DNS work. Review shared sites. If the plan includes unrelated projects, pause and confirm scope.",
+        ),
+        t(
+            "Wyślij zaproszenie. Potwierdzę je e-mailem. Po zakończeniu współpracy obok mojego adresu wybierz ⋮ → Usuń dostęp.",
+            "Send the invitation. I’ll accept it by email. When work ends, use ⋮ → Remove access next to my address.",
+        ),
+    ];
     const steps = [
         [
             "account",
@@ -83,16 +105,30 @@ export function Guide() {
             ),
         ],
         [
+            "renewals",
+            "all",
+            t("Sprawdź koszyk i odnowienia", "Review renewals and the order total"),
+            t(
+                "Porównaj sumę do zapłaty z okresem rozliczenia. Przy ofercie na 48 miesięcy sprawdź kwotę za pełne cztery lata. Usuń nieuzgodnione dodatki. Zapisz daty i ceny odnowienia domeny, hostingu oraz każdej skrzynki. Jeśli już je masz, sprawdź je w panelu rozliczeń.",
+                "Check the full amount due for the term, especially on four-year offers. Remove extras you did not request. Record renewal dates and costs for the domain, plan and mailboxes. For existing services, use the billing panel.",
+            ),
+        ],
+        [
+            "mailboxes",
+            "all",
+            t("Zabezpiecz ciągłość poczty", "Keep email working"),
+            t(
+                "Jeśli używasz poczty w domenie, podaj dostawcę i listę potrzebnych skrzynek oraz przekierowań. Zostaw stary pakiet aktywny. Po zmianach wyślij wiadomość z innego adresu i odpowiedz na nią z firmowej skrzynki. Jeśli nie potrzebujesz poczty, pomiń ten krok.",
+                "List the email provider, mailboxes and forwarding rules. Keep the old service active. After switching, send a test from another address and reply from your business mailbox. Skip if no email is needed.",
+            ),
+        ],
+        [
             "access",
             "all",
             t("Zaproś mnie do obsługi strony", "Invite me to manage the site"),
             t(
-                "W Hostinger otwórz profil → Udostępnianie konta → Przyznaj dostęp. Wpisz " +
-                    EMAIL +
-                    ". Wybierz tylko potrzebną usługę i zarządzanie bez zakupów. Dostęp może objąć wszystkie strony w pakiecie. Jeśli są tam inne projekty, najpierw ustalmy osobny dostęp. Nie wysyłaj haseł ani kodów.",
-                "In Hostinger open Profile → Account sharing → Grant access. Enter " +
-                    EMAIL +
-                    ". Grant management only, without purchases. Access may cover every site on the plan. Arrange separate access if other sites are present. Never send passwords or codes.",
+                "Jeśli korzystasz z Hostingera, wykonaj poniższe kroki. U innego dostawcy wybierz zaproszenie współpracownika. Nigdy nie przesyłaj hasła ani kodów logowania.",
+                "For Hostinger, follow the steps below. Elsewhere, invite a collaborator. Never share passwords or sign-in codes.",
             ),
             sharing,
         ],
@@ -126,12 +162,30 @@ export function Guide() {
             ),
         ],
         [
+            "order",
+            "shop",
+            t("Przejdź przez zamówienie testowe", "Run a test order"),
+            t(
+                "W wersji testowej wybierz produkt z wariantem. Sprawdź dostawę poniżej i powyżej progu bezpłatnej wysyłki. Użyj trybu testowego płatności. Porównaj stan magazynu, kwotę w panelu i wiadomość do kupującego. Sprawdź również anulowanie.",
+                "Choose a product variant in staging. Check shipping above and below the free threshold, then use sandbox payments. Compare inventory, totals and the customer email. Test cancellation too.",
+            ),
+        ],
+        [
             "roles",
             "app",
             t("Opisz role i dane testowe", "Define roles and test data"),
             t(
                 "Wypisz, kto może przeglądać, edytować i zatwierdzać dane. Dołącz anonimowy przykład obliczenia i oczekiwany wynik. Sprawdzimy go dla każdej roli.",
                 "List read, edit and approval permissions. Send anonymised test inputs with expected results. We will verify each role.",
+            ),
+        ],
+        [
+            "restore",
+            "app",
+            t("Ustal zasady odzyskiwania danych", "Agree on data recovery"),
+            t(
+                "Określ, ile ostatnich zmian można stracić i jak szybko trzeba wrócić do pracy. Zapisz osobę odpowiedzialną za kopie i termin próbnego odtworzenia na środowisku testowym.",
+                "Define acceptable data loss and downtime. Record who runs backups and schedule a restore test in staging.",
             ),
         ],
         [
@@ -203,6 +257,13 @@ export function Guide() {
                     <details>
                         <summary>{title}</summary>
                         <p>{body}</p>
+                        {id === "access" && (
+                            <ol>
+                                {accessSteps.map((item) => (
+                                    <li key={item}>{item}</li>
+                                ))}
+                            </ol>
+                        )}
 
                         {url && (
                             <a href={url} target="_blank" rel="noopener noreferrer" className="more">

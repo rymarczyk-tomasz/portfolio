@@ -5,7 +5,7 @@ import { ContactForm } from "./components/ContactForm";
 import { GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon } from "./components/Icons";
 import { EMAIL, GITHUB, LINKEDIN, NAME, PHONE, PHONE_DISPLAY } from "./config";
 import { privacy } from "./privacy";
-import {rateLabel} from "./prices";
+import {rateLabel,rates,setupFee} from "./prices";
 import { offers, PAGE_PATH, rootFor, type SubPage } from "./pages";
 import streetshowHero from "./assets/projects/streetshow-hero.webp";
 import { shotSrcSet } from "./shots";
@@ -471,9 +471,19 @@ function Page() {
     const { lang, root } = useI18n();
     const pl = lang === "pl";
     useEffect(() => {
-        const service = new URLSearchParams(location.search).get("service");
-        if (service) chooseService(offers.findIndex(key => key === service));
-    }, []);
+        const params = new URLSearchParams(location.search);
+        const index = offers.findIndex(key => key === params.get("service"));
+        if (index < 0) return;
+        chooseService(index);
+        const field = document.querySelector<HTMLTextAreaElement>("textarea#message");
+        if (!field || field.value || params.get("estimate") !== "1") return;
+        const key = offers[index];
+        const name = document.querySelector<HTMLSelectElement>("select#type")?.value;
+        const lines = [pl ? "Dzień dobry, proszę o szczegółową wycenę." : "Hello, I’d like a detailed quote.", "", name + " · " + rateLabel(key,lang)];
+        if (params.get("setup") === "1") lines.push(pl ? `Konfiguracja domeny i hostingu od ${setupFee} zł` : `Setup from PLN ${setupFee}`);
+        if (params.get("care") === "1") lines.push(pl ? `Opieka przez rok od ${rates[key].care} zł/mies.` : `Annual care from PLN ${rates[key].care}/month`);
+        field.value = lines.join("\n") + "\n\n";
+    }, [lang, pl]);
     return (
         <>
             <Header />

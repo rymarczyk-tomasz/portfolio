@@ -23,8 +23,10 @@ await build({ root, publicDir: false, logLevel: "warn", build: { ssr: "src/entry
 const { render, renderPage, head, robots, sitemap, llms, SITE_URL, PAGE_PATH, rootFor } = await import(pathToFileURL(`${distSsr}/entry-server.js`).href);
 let template = await readFile(`${dist}/index.html`, "utf-8");
 
-// CSS (ok. 14 kB) wklejony w <head> zamiast osobnego pliku: strona rysuje się bez czekania na drugie zapytanie.
-template = await replaceAsync(template, /<link rel="stylesheet" crossorigin href="\.\/(assets\/[^"]+\.css)">/, async (_, file) => `<style>${await readFile(`${dist}/${file}`, "utf-8")}</style>`);
+// Zachowaj zewnętrzny CSS. Adresy lokalnych fontów są względne wobec tego pliku.
+for (const name of ["@fontsource-variable/inter", "@fontsource-variable/space-grotesk", "@fontsource/ibm-plex-mono"]) {
+    await writeFile(`${dist}/assets/${name.split("/")[1]}-LICENSE.txt`, await readFile(`${root}node_modules/${name}/LICENSE`));
+}
 
 // Podstrony (o mnie, kontakt, polityka prywatności) bez skryptu aplikacji
 const staticTemplate = template.replace(/\n\s*<script type="module"[^>]*><\/script>/, "");
@@ -72,8 +74,3 @@ console.log(`robots.txt${map ? ", sitemap.xml, llms.txt" : " (bez SITE_URL: bez 
 
 // 4. Sprzątanie
 await rm(distSsr, { recursive: true, force: true });
-
-async function replaceAsync(text, pattern, replacer) {
-    const match = text.match(pattern);
-    return match ? text.slice(0, match.index) + (await replacer(...match)) + text.slice(match.index + match[0].length) : text;
-}

@@ -27,8 +27,8 @@ export function Pricing() {
             </div>
             <h2>{pl ? "Oblicz koszt pierwszego roku" : "Estimate your first year"}</h2>
             <div className="estimate" hidden>
-                <label>
-                    {pl ? "Rodzaj projektu" : "Project"}
+                <div className="estimate-options">
+                    <label htmlFor="kind">{pl ? "Co chcesz zlecić?" : "What are you building?"}</label>
                     <select id="kind">
                         {offers.map((key, i) => (
                             <option key={key} value={key} data-price={rates[key].price} data-care={rates[key].care}>
@@ -36,18 +36,43 @@ export function Pricing() {
                             </option>
                         ))}
                     </select>
-                </label>
-                <label>
-                    <input type="checkbox" id="setup" value={setupFee} />{" "}
-                    {pl ? `Konfiguracja domeny i hostingu od ${setupFee} zł (1–2 dni)` : `Domain and hosting setup from PLN ${setupFee} (1–2 days)`}
-                </label>
-                <label>
-                    <input type="checkbox" id="care" /> {pl ? "12 miesięcy opieki technicznej" : "12 months of maintenance"}
-                </label>
-                <output aria-live="polite" id="sum" />
-                <a className="btn btn-primary" id="estimate-link" href={root + (pl ? "" : "en/") + "#contact"}>
-                    {pl ? "Zapytaj o ten projekt" : "Enquire about this project"}
-                </a>
+                    <label className="extra">
+                        <input type="checkbox" id="setup" value={setupFee} />
+                        <span>
+                            {pl ? "Konfiguracja domeny i hostingu" : "Domain and hosting setup"}
+                            <small>{pl ? `Od ${setupFee} zł jednorazowo · 1–2 dni` : `From PLN ${setupFee} once · 1–2 days`}</small>
+                        </span>
+                    </label>
+                    <label className="extra">
+                        <input type="checkbox" id="care" />
+                        <span>
+                            {pl ? "Opieka przez 12 miesięcy" : "12 months of maintenance"}
+                            <small id="monthly" />
+                        </span>
+                    </label>
+                </div>
+                <div className="estimate-result band-dark">
+                    <span id="sum-label">{pl ? "Pierwszy rok" : "First year"}</span>
+                    <output id="sum" htmlFor="kind setup care" aria-live="polite" />
+                    <dl>
+                        <div>
+                            <dt>{pl ? "Wykonanie" : "Development"}</dt>
+                            <dd id="amount-base" />
+                        </div>
+                        <div>
+                            <dt>{pl ? "Konfiguracja" : "Setup"}</dt>
+                            <dd id="amount-setup" />
+                        </div>
+                        <div>
+                            <dt>{pl ? "Opieka roczna" : "Annual care"}</dt>
+                            <dd id="amount-care" />
+                        </div>
+                    </dl>
+                    <a className="btn btn-primary" id="estimate-link" href={root + (pl ? "" : "en/") + "#contact"}>
+                        {pl ? "Przenieś do zapytania" : "Use in enquiry"}
+                    </a>
+                    <small>{pl ? "Przed wysłaniem możesz zmienić treść." : "You can edit the message before sending."}</small>
+                </div>
             </div>
             <script type="module" src={root + "estimate.js"} />
             <p>

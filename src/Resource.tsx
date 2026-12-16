@@ -1,6 +1,6 @@
 import { PanelGallery } from "./PanelGallery";
-import {Examples} from "./Examples";
-import { topics, articles } from "./articles";
+import { Examples } from "./Examples";
+import { topics, articles, related } from "./articles";
 import { useI18n } from "./i18n";
 import { PAGE_PATH, type SubPage } from "./pages";
 import { projects } from "./data/projects";
@@ -139,6 +139,7 @@ export function Resource({ page }: { page: SubPage }) {
     const pl = lang === "pl";
     const [title, lead, ...parts] = resources[page as keyof typeof resources][lang];
     const home = root + (pl ? "" : "en/");
+    const destination = related[page as keyof typeof related];
     const service = page === "story" ? "landing" : page;
     const samples = projects.filter((p) =>
         page === "apps"
@@ -196,6 +197,13 @@ export function Resource({ page }: { page: SubPage }) {
                 <a className="more" href={root + PAGE_PATH.story[lang]}>
                     Street Show →
                 </a>
+            )}
+            {destination && (
+                <p>
+                    <a className="more" href={root + PAGE_PATH[destination][lang]}>
+                        {resources[destination][lang][0]} →
+                    </a>
+                </p>
             )}
             {page === "library" ? (
                 <nav className="reading">

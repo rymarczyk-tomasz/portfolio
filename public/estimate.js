@@ -13,12 +13,20 @@ function update() {
     const upfront = Number(price) + (setup.checked ? Number(setup.value) : 0);
     const total = upfront + monthly * 12;
     const custom = Number(price) === 0;
-    const prefix = custom ? (pl ? "Wycena aplikacji indywidualna. Dodatki" : "App quoted separately. Extras") : pl ? "Pierwszy rok" : "First year";
-    form.querySelector("#sum").textContent = pl
-        ? `${prefix} od ${total} zł · ${upfront} zł jednorazowo + ${monthly} zł/mies.`
-        : `${prefix} from PLN ${total} · PLN ${upfront} once + PLN ${monthly}/month`;
-    if (custom && !total) form.querySelector("#sum").textContent = pl ? "Aplikację wyceniam indywidualnie." : "Custom app quote required.";
+    const money = (n) => (pl ? `${n} zł` : `PLN ${n}`);
+    const from = pl ? "Od " : "From ";
+    const individual = pl ? "Indywidualnie" : "Custom quote";
+    form.querySelector("#monthly").textContent = from + money(fee) + (pl ? " miesięcznie" : " per month");
+    form.querySelector("#amount-base").textContent = custom ? individual : money(price);
+    form.querySelector("#amount-setup").textContent = setup.checked ? money(setup.value) : "—";
+    form.querySelector("#amount-care").textContent = monthly ? money(monthly * 12) : "—";
+    form.querySelector("#sum-label").textContent =
+        custom && total ? (pl ? "Same dodatki · pierwszy rok" : "Extras only · first year") : pl ? "Pierwszy rok" : "First year";
+    form.querySelector("#sum").textContent = custom && !total ? individual : from + money(total);
     target.searchParams.set("service", select.value);
+    target.searchParams.set("estimate", "1");
+    target.searchParams.set("setup", setup.checked ? "1" : "0");
+    target.searchParams.set("care", care.checked ? "1" : "0");
     link.href = target.href;
 }
 form.addEventListener("change", update);
