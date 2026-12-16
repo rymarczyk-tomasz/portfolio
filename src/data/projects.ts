@@ -129,7 +129,7 @@ export const projects: Project[] = [
         image: factoryops,
         live: "https://rymarczyk-tomasz.github.io/FactoryOps/",
         repo: "https://github.com/rymarczyk-tomasz/FactoryOps",
-        tags: ["React", "TypeScript", "Vite", "react-bootstrap", ".NET 8", "Docker"],
+        tags: ["React", "TypeScript", "Vite", "Vitest"],
         featured: false,
         category: { pl: "Narzędzie dla firmy", en: "Business tool" },
         summary: {
@@ -137,18 +137,18 @@ export const projects: Project[] = [
             en: "Line and machine schedules on a timeline instead of a spreadsheet. A breakdown shifts the following orders automatically.",
         },
         linkLabel: "demo",
-        note: { pl: "Prototyp do wdrożenia w zakładzie", en: "Prototype ready to deploy in a factory" },
+        note: { pl: "Działający prototyp demonstracyjny", en: "Working prototype" },
         client: {
-            pl: "Zakład produkcyjny, w którym pracowałem: 8 linii i maszyny pojedyncze (projekt demo, niewdrożony)",
-            en: "A factory I used to work at, with 8 production lines and standalone machines (demo, not deployed)",
+            pl: "Planiści i kierownicy produkcji w zakładach z wieloma maszynami i liniami produkcyjnymi",
+            en: "Production planners and supervisors managing multiple machines and production lines",
         },
         task: {
             pl: "Zastąpić arkusz Excela, w którym planuje się zlecenia na liniach i maszynach, i ułatwić reagowanie na awarie.",
             en: "Replace the Excel sheet used to schedule orders across lines and machines, and make it easier to react to breakdowns.",
         },
         solution: {
-            pl: "Aplikacja z osią czasu dla każdej linii i maszyny. Zgłoszenie awarii przesuwa kolejne zlecenia, widok obciążenia pokazuje wąskie gardła, a każdą zmianę można cofnąć.",
-            en: "An app with a timeline for every line and machine. Reporting a breakdown shifts the following orders, a load view shows bottlenecks and every change can be undone.",
+            pl: "Projekt rozwijam wspólnie z drugim programistą. Odpowiadam za frontend i odwzorowanie procesów produkcyjnych. Na osi czasu planista może przesuwać zlecenia między maszynami, a w widoku obciążenia sprawdzić, gdzie brakuje wolnych terminów.",
+            en: "I work with another developer on this project. I build the frontend and model production workflows. Planners can move jobs between machines on the timeline and use the workload view to spot capacity constraints.",
         },
     },
 ];

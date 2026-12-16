@@ -20,7 +20,7 @@ try {
     const raw = localStorage.getItem(key);
     if (raw) {
         const data = JSON.parse(raw);
-        for (const id of ["site","app","shop"]) if (Array.isArray(data?.[id])) saved[id] = data[id];
+        for (const id of ["site", "app", "shop", "events"]) if (Array.isArray(data?.[id])) saved[id] = data[id];
         save.checked = true;
     }
 } catch {
@@ -29,8 +29,13 @@ try {
 function update(restore = false) {
     const type = project.value;
     const host = el("host").checked;
-    el("server").hidden = host || type === "site";
-    const groups = ["all", type, el("domain").checked ? "domain" : "newdomain", host ? "host" : type === "site" ? "site" : plan.value];
+    el("server").hidden = host || type === "site" || type === "events";
+    const groups = [
+        "all",
+        type,
+        el("domain").checked ? "domain" : "newdomain",
+        host ? "host" : type === "site" ? "site" : type === "events" ? "vps" : plan.value,
+    ];
     let done = 0,
         total = 0;
     const completed = [];
