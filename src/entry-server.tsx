@@ -1,4 +1,5 @@
 import { renderToString } from "react-dom/server";
+import { Resource, resources } from "./Resource";
 import App, { StaticPage } from "./App";
 import { CITY, EMAIL, GITHUB, LINKEDIN, NAME, PHONE } from "./config";
 import { projects } from "./data/projects";
@@ -10,16 +11,16 @@ import { SITE_URL } from "./site";
 export { SITE_URL, PAGE_PATH, rootFor };
 
 type Page = "home" | SubPage;
-const pageList: Page[] = ["home", "about", "contact", "privacy"];
+const pageList: Page[] = ["home", ...Object.keys(PAGE_PATH) as SubPage[]];
 
 // Wywoływane przez scripts/prerender.mjs dla każdej wersji językowej.
 export function render(lang: Lang) {
     return renderToString(<App lang={lang} />);
 }
 
-/** Podstrona (o mnie, kontakt, polityka prywatności): sam HTML, bez JavaScriptu na stronie. */
+/** Podstrona (o mnie, kontakt, polityka prywatności): HTML generowany podczas budowania. */
 export function renderPage(lang: Lang, page: SubPage) {
-    return renderToString(<StaticPage lang={lang} page={page} />);
+    return renderToString(<StaticPage lang={lang} page={page}>{page in resources && <Resource page={page} />}</StaticPage>);
 }
 
 const langs: Lang[] = ["pl", "en"];
@@ -35,6 +36,10 @@ export const pageUrl = (lang: Lang, page: Page = "home") => {
 /** Tytuł i opis podstrony do <head>. */
 function pageMeta(lang: Lang, page: Page) {
     const t = dict[lang];
+    if (page in resources) {
+        const [title, description] = resources[page as keyof typeof resources][lang];
+        return { title: title + " | " + NAME, description };
+    }
     switch (page) {
         case "about":
             return { title: `${t.about.title} · ${NAME}`, description: t.about.p1 };

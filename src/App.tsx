@@ -1,3 +1,4 @@
+import { eventPlans, eventCosts } from "./eventPlans";
 import { useEffect, useState, type ReactNode } from "react";
 import { I18nProvider, useI18n, type Lang } from "./i18n";
 import { projects, stack, type Project } from "./data/projects";
@@ -5,7 +6,8 @@ import { ContactForm } from "./components/ContactForm";
 import { GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon } from "./components/Icons";
 import { EMAIL, GITHUB, LINKEDIN, NAME, PHONE, PHONE_DISPLAY } from "./config";
 import { privacy } from "./privacy";
-import { PAGE_PATH, rootFor, type SubPage } from "./pages";
+import {rateLabel,rates,setupFee} from "./prices";
+import { offers, PAGE_PATH, rootFor, type SubPage } from "./pages";
 import streetshowHero from "./assets/projects/streetshow-hero.webp";
 import { shotSrcSet } from "./shots";
 
@@ -33,8 +35,39 @@ function LangSwitch({ paths = { pl: "", en: "en/" } }: { paths?: Record<Lang, st
     );
 }
 
+function MobileMenu({ page }: { page?: SubPage }) {
+    const { t, lang, root } = useI18n();
+    const pl = lang === "pl";
+    const home = useHome();
+    const section = page ? home : "";
+    return (
+        <details className="mobile-menu">
+            <summary>
+                <span aria-hidden="true" />
+                Menu
+            </summary>
+            <nav aria-label={pl ? "Nawigacja główna" : "Main navigation"}>
+                <a href={root + PAGE_PATH.guide[lang]} aria-current={page === "guide" ? "page" : undefined}>
+                    {pl ? "Poradnik klienta" : "Client guide"}
+                </a>
+                <a href={root + PAGE_PATH.library[lang]} aria-current={page === "library" ? "page" : undefined}>
+                    {pl ? "Baza wiedzy" : "Resources"}
+                </a>
+                <a href={root + PAGE_PATH.pricing[lang]} aria-current={page === "pricing" ? "page" : undefined}>
+                    {pl ? "Cennik i kalkulator" : "Pricing calculator"}
+                </a>
+                <a href={section + "#services"}>{t.nav.services}</a>
+                <a href={section + "#projects"}>{t.nav.projects}</a>
+                <a href={section + "#about"}>{t.nav.about}</a>
+                <a href={section + "#faq"}>{t.nav.faq}</a>
+                <a href={section + "#contact"}>{pl ? "Kontakt i wycena" : "Contact and quote"}</a>
+            </nav>
+        </details>
+    );
+}
+
 function Header() {
-    const { t } = useI18n();
+    const { t, lang, root } = useI18n();
     const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
@@ -58,7 +91,7 @@ function Header() {
                     <a href="#projects">{t.nav.projects}</a>
                     <a href="#services">{t.nav.services}</a>
                     <a href="#about">{t.nav.about}</a>
-                    <a href="#faq">{t.nav.faq}</a>
+                    <a href={root + PAGE_PATH.guide[lang]}>{lang === "pl" ? "Poradnik" : "Guide"}</a>
                 </nav>
                 <a href={`tel:${PHONE}`} className="header-phone">
                     <PhoneIcon size={16} /> {PHONE_DISPLAY}
@@ -67,6 +100,7 @@ function Header() {
                     {t.nav.quote}
                 </a>
                 <LangSwitch />
+                <MobileMenu />
             </div>
         </header>
     );
@@ -93,7 +127,7 @@ function HiddenOnMobile() {
 }
 
 function Hero() {
-    const { t } = useI18n();
+    const { t, lang } = useI18n();
     const asset = useAsset();
     const shotAlt = useShotAlt();
     return (
@@ -109,10 +143,11 @@ function Hero() {
                         <a href="#contact" className="btn btn-primary">
                             {t.hero.ctaContact}
                         </a>
-                        <a href={`tel:${PHONE}`} className="btn btn-ghost">
-                            <PhoneIcon size={18} /> {t.hero.ctaCall}: {PHONE_DISPLAY}
+                        <a href="#projects" className="btn btn-ghost">
+                            {t.nav.projects}
                         </a>
                     </div>
+                    <p className="promise">{lang === "pl" ? "Odpowiem w ciągu 24 godzin. Wycena do niczego nie zobowiązuje." : "I reply within 24 hours. No obligation."}</p>
                 </div>
                 <div className="hero-shots" aria-hidden="true">
                     <a href={heroMain.live} target="_blank" rel="noopener noreferrer" className="hero-shot hero-shot-main" tabIndex={-1}>
@@ -157,21 +192,23 @@ function SectionTitle({ children }: { children: string }) {
 }
 
 function Services() {
-    const { t } = useI18n();
+    const { t, root, lang } = useI18n();
     return (
         <section id="services" className="section">
             <div className="container services-inner">
                 <SectionTitle>{t.services.title}</SectionTitle>
                 <div>
                     <div className="service-list">
-                        {t.services.items.map((s) => {
+                        {t.services.items.map((s, i) => {
                             const example = projects.find((p) => p.slug === s.exampleSlug);
                             return (
                                 <article key={s.name} className="service-row">
-                                    <h3>{s.name}</h3>
+                                    <h3><a className="more" href={root + PAGE_PATH[offers[i]][lang]}>{s.name}</a></h3>
                                     <div className="service-desc">
+                                        <strong className="rate">{rateLabel(offers[i],lang)}</strong>
                                         <p className="service-for">{s.forWhom}</p>
                                         <p className="service-points">{s.points.join(" · ")}</p>
+                                        <a className="more" href="#contact" onClick={() => chooseService(i)}>{lang === "pl" ? "Zapytaj o wycenę" : "Get a quote"}</a>
                                     </div>
                                     {example && (
                                         <a href={`#project-${example.slug}`} className="service-example" aria-label={`${t.services.example}: ${example.name}`}>
@@ -181,9 +218,18 @@ function Services() {
                                 </article>
                             );
                         })}
+                        <article className="service-row">
+                            <h3><a className="more" href={root + PAGE_PATH.events[lang]}>{lang === "pl" ? "System do obsługi wydarzeń" : "Event management system"}</a></h3>
+                            <div className="service-desc">
+                                <strong className="rate">{lang === "pl" ? `Pierwszy rok od ${eventCosts(eventPlans[0]).first} zł` : `First year from PLN ${eventCosts(eventPlans[0]).first}`}</strong>
+                                <p className="service-for">{lang === "pl" ? "Zloty i wystawy motoryzacyjne" : "Car meets and motor shows"}</p>
+                                <p className="service-points">{lang === "pl" ? "Od formularza zgłoszeń po weryfikację wjazdu kodem QR w pakietach Standard i Pro." : "From registrations to QR entry checks on Standard and Pro."}</p>
+                                <a className="more" href={root + PAGE_PATH.events[lang] + "#calculator"}>{lang === "pl" ? "Porównaj koszty sezonów" : "Compare annual costs"}</a>
+                            </div>
+                        </article>
                     </div>
                     <div className="services-cta">
-                        <p>{t.services.cta}</p>
+                        <p>{t.services.cta} <a className="more" href={root + PAGE_PATH.pricing[lang]}>{lang === "pl" ? "Cennik i kalkulator" : "Pricing calculator"}</a></p>
                         <a href="#contact" className="btn btn-primary">
                             {t.services.ctaButton}
                         </a>
@@ -222,7 +268,7 @@ function ProjectShot({ project, sizes, eager = false }: { project: Project; size
 }
 
 function Projects() {
-    const { t, lang } = useI18n();
+    const { t, lang, root } = useI18n();
     const featured = projects.filter((p) => p.featured);
     const rest = projects.filter((p) => !p.featured);
     return (
@@ -248,6 +294,7 @@ function Projects() {
                                     </ul>
                                 )}
                                 {p.note && <p className="project-note">{p.note[lang]}</p>}
+                                {p.slug === "streetshow" && <p><a className="more" href={root + PAGE_PATH.story[lang]}>{lang === "pl" ? "Jak działa panel organizatora?" : "Explore the organiser dashboard"}</a></p>}
                                 <a href={p.live} target="_blank" rel="noopener noreferrer" className="project-link">
                                     {p.linkLabel === "demo" ? t.projects.demo : t.projects.live}
                                 </a>
@@ -283,7 +330,7 @@ function Process() {
                 <SectionTitle>{t.process.title}</SectionTitle>
                 <ol className="steps">
                     {t.process.steps.map((step, i) => (
-                        <li key={step.name} className="step">
+                        <li key={step.name} className="process-step">
                             <span className="step-no mono">{String(i + 1).padStart(2, "0")}</span>
                             <h3>{step.name}</h3>
                             <p>{step.text}</p>
@@ -309,13 +356,14 @@ function About() {
 
 // Treść „O mnie”: sekcja na stronie głównej i podstrona about/.
 function AboutBody() {
-    const { t } = useI18n();
+    const { t, root } = useI18n();
     return (
         <div className="about-grid">
+            <img className="portrait" src={root+"tomasz-rymarczyk.webp"} width="640" height="640" alt={NAME} loading="lazy" />
             <div className="about-text">
                 <p>{t.about.p1}</p>
                 <p>{t.about.p2}</p>
-                <p>{t.about.ai}</p>
+
                 <p>{t.about.p3}</p>
             </div>
             <div className="card stack">
@@ -456,15 +504,58 @@ export default function App({ lang }: { lang: Lang }) {
     );
 }
 
+function chooseService(index: number) {
+    const field = document.querySelector<HTMLSelectElement>("select#type");
+    if (field && offers[index]) field.selectedIndex = index;
+}
+
 function Page() {
+    const { lang, root, t } = useI18n();
+    const eventLabel = t.contact.types[t.contact.types.length - 1];
+    const pl = lang === "pl";
+    useEffect(() => {
+        const params = new URLSearchParams(location.search);
+        if (params.get("service") === "events") {
+            const select = document.querySelector<HTMLSelectElement>("select#type");
+            if (select) select.value = eventLabel;
+            const message = document.querySelector<HTMLTextAreaElement>("#message");
+            const plan = eventPlans.find(p => p.id === params.get("plan"));
+            if (message && !message.value && plan) {
+                const { first, annual } = eventCosts(plan);
+                message.value = pl
+                    ? `Dzień dobry, proszę o wycenę systemu do obsługi wydarzenia w pakiecie ${plan.name}.\nPierwszy rok od ${first} zł, odnowienie przy obecnych stawkach od ${annual} zł.\n\nTermin, miejsce i przewidywana liczba aut: `
+                    : `Hello, please quote the ${plan.name} event package.\nFirst year from PLN ${first}, renewal at current rates from PLN ${annual}.\n\nDate, venue and estimated vehicle count: `;
+            }
+            return;
+        }
+        const index = offers.findIndex(key => key === params.get("service"));
+        if (index < 0) return;
+        chooseService(index);
+        const field = document.querySelector<HTMLTextAreaElement>("textarea#message");
+        if (!field || field.value || params.get("estimate") !== "1") return;
+        const key = offers[index];
+        const name = document.querySelector<HTMLSelectElement>("select#type")?.value;
+        const lines = [pl ? "Dzień dobry, proszę o szczegółową wycenę." : "Hello, I’d like a detailed quote.", "", name + " · " + rateLabel(key,lang)];
+        if (params.get("setup") === "1") lines.push(pl ? `Konfiguracja domeny i hostingu od ${setupFee} zł` : `Setup from PLN ${setupFee}`);
+        if (params.get("care") === "1") lines.push(pl ? `Opieka przez rok od ${rates[key].care} zł/mies.` : `Annual care from PLN ${rates[key].care}/month`);
+        field.value = lines.join("\n") + "\n\n";
+    }, [lang, pl, eventLabel]);
     return (
         <>
             <Header />
             <main>
                 <Hero />
-                <Projects />
                 <Services />
+                <Projects />
+                <section className="section band-dark">
+                    <div className="container">
+                        <SectionTitle>{pl ? "Ile czasu tracisz na przepisywanie danych z Excela?" : "How much time do you spend copying spreadsheet data?"}</SectionTitle>
+                        <p className="hero-lead">{pl ? "Pracuję w produkcji. Tworzę kalkulatory wycen i narzędzia do planowania pracy maszyn. Opowiedz mi o jednym zadaniu, które regularnie wykonujesz ręcznie." : "I work in manufacturing and build quoting and scheduling tools. Tell me about one recurring manual task."}</p>
+                        <a className="btn btn-primary" href={root + PAGE_PATH.apps[lang]}>{pl ? "Zobacz przykłady aplikacji" : "Explore business tools"}</a>
+                    </div>
+                </section>
                 <Process />
+                <div className="container"><a className="more" href={root + PAGE_PATH.guide[lang]}>{pl ? "Jak przygotować domenę, hosting i materiały? Otwórz poradnik klienta →" : "Prepare your domain, hosting and content with the client guide →"}</a></div>
                 <About />
                 <Faq />
                 <Contact />
@@ -486,6 +577,8 @@ function Footer() {
                     © {__BUILD_YEAR__} · {t.footer}
                 </span>
                 <nav className="footer-nav" aria-label={t.footerNav.label}>
+                    <a href={root + PAGE_PATH.guide[lang]}>{lang === "pl" ? "Poradnik" : "Guide"}</a>
+                    <a href={root + PAGE_PATH.library[lang]}>{lang === "pl" ? "Baza wiedzy" : "Resources"}</a>
                     <a href={root + PAGE_PATH.about[lang]}>{t.footerNav.about}</a>
                     <a href={root + PAGE_PATH.contact[lang]}>{t.footerNav.contact}</a>
                     <a href={root + PAGE_PATH.privacy[lang]} rel="privacy-policy">
@@ -498,10 +591,11 @@ function Footer() {
 }
 
 // Podstrony (o mnie, kontakt, polityka prywatności): renderowane tylko przy buildzie (scripts/prerender.mjs), bez JavaScriptu.
-export function StaticPage({ lang, page }: { lang: Lang; page: SubPage }) {
+export function StaticPage({ lang, page, children }: { lang: Lang; page: SubPage; children?: ReactNode }) {
     return (
         <I18nProvider lang={lang} root={rootFor(PAGE_PATH[page][lang])}>
             <SubPageLayout page={page}>
+                {children}
                 {page === "about" && <AboutPage />}
                 {page === "contact" && <ContactPage />}
                 {page === "privacy" && <PrivacyContent />}
@@ -529,6 +623,7 @@ function SubPageLayout({ page, children }: { page: SubPage; children: ReactNode 
                         <span className="logo-name">{NAME}</span>
                     </a>
                     <LangSwitch paths={PAGE_PATH[page]} />
+                    <MobileMenu page={page} />
                 </div>
             </header>
             <main className="section">{children}</main>

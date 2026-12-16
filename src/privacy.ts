@@ -18,7 +18,7 @@ export const privacy: Record<Lang, Policy> = {
     pl: {
         title: "Polityka prywatności",
         description: `Jak ${NAME} przetwarza dane osobowe przesłane przez formularz kontaktowy, e-mail i telefon.`,
-        updated: "Ostatnia aktualizacja: 11 grudnia 2026",
+        updated: "Ostatnia aktualizacja: 16 grudnia 2026",
         back: "← Wróć na stronę główną",
         sections: [
             {
@@ -46,7 +46,6 @@ export const privacy: Record<Lang, Policy> = {
                     [
                         "Web3Forms: dostarcza wiadomości z formularza na moją skrzynkę e-mail.",
                         "Hostinger: hosting strony i skrzynka pocztowa, w której przechowuję korespondencję. Serwer zapisuje logi techniczne (adres IP, datę, odwiedzony adres, rodzaj przeglądarki) potrzebne do działania i ochrony strony.",
-                        "Google Fonts: czcionki strony są pobierane z serwerów Google, więc Google otrzymuje adres IP Twojego urządzenia.",
                     ],
                     "Część z tych firm może przetwarzać dane poza Europejskim Obszarem Gospodarczym, m.in. w USA. Odbywa się to na podstawie decyzji Komisji Europejskiej (EU-US Data Privacy Framework) lub standardowych klauzul umownych.",
                     "Nie sprzedaję danych i nie przekazuję ich nikomu w celach marketingowych.",
@@ -72,7 +71,7 @@ export const privacy: Record<Lang, Policy> = {
             {
                 title: "Pliki cookies i analityka",
                 blocks: [
-                    "Strona nie używa plików cookies ani narzędzi analitycznych i nie zapisuje niczego w Twojej przeglądarce. Nie podejmuję wobec Ciebie zautomatyzowanych decyzji i nie profiluję Cię.",
+                    "Strona nie używa plików cookies ani narzędzi analitycznych. Jeśli włączysz zapamiętywanie w poradniku, lista ukończonych kroków pozostanie w pamięci lokalnej przeglądarki do wyłączenia tej opcji lub usunięcia danych strony. Nie podejmuję wobec Ciebie zautomatyzowanych decyzji i nie profiluję Cię.",
                 ],
             },
             {
@@ -84,7 +83,7 @@ export const privacy: Record<Lang, Policy> = {
     en: {
         title: "Privacy policy",
         description: `How ${NAME} processes personal data sent through the contact form, by email or by phone.`,
-        updated: "Last updated: 11 December 2026",
+        updated: "Last updated: 16 December 2026",
         back: "← Back to the home page",
         sections: [
             {
@@ -112,7 +111,6 @@ export const privacy: Record<Lang, Policy> = {
                     [
                         "Web3Forms: delivers contact form messages to my inbox.",
                         "Hostinger: website hosting and the mailbox where I keep correspondence. The server keeps technical logs (IP address, date, requested address, browser type) needed to run and protect the site.",
-                        "Google Fonts: the site's fonts are loaded from Google servers, so Google receives your device's IP address.",
                     ],
                     "Some of these providers may process data outside the European Economic Area, including in the USA, under a European Commission adequacy decision (EU-US Data Privacy Framework) or standard contractual clauses.",
                     "I do not sell your data or share it with anyone for marketing.",
@@ -138,7 +136,7 @@ export const privacy: Record<Lang, Policy> = {
             {
                 title: "Cookies and analytics",
                 blocks: [
-                    "This site does not use cookies or analytics tools and does not store anything in your browser. I do not make automated decisions about you or profile you.",
+                    "This site does not use cookies or analytics tools. If you opt in, the guide saves completed steps in local storage until you turn saving off or clear site data. I do not make automated decisions about you or profile you.",
                 ],
             },
             {
